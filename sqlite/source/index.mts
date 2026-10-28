@@ -5,7 +5,7 @@ import * as utilities from "@radically-straightforward/utilities";
 import * as node from "@radically-straightforward/node";
 
 /**
- * An extension of `node:sqlite`’s `DatabaseSync` which adds the following features:
+ * An extension of `node:sqlite`’s `Database` which adds the following features:
  *
  * 1. A way to run queries using tagged templates.
  *
@@ -51,7 +51,7 @@ import * as node from "@radically-straightforward/node";
  *
  * 8. A caching mechanism.
  */
-export class Database extends sqlite.DatabaseSync {
+export class Database extends sqlite.Database {
   constructor(filename: string | Buffer | URL) {
     super(filename, { allowExtension: true, timeout: 5000 });
     this.enableLoadExtension(false);
@@ -748,8 +748,8 @@ export class Database extends sqlite.DatabaseSync {
     return value;
   }
 
-  #statements = new Map<string, sqlite.StatementSync>();
-  #getStatement(source: string): sqlite.StatementSync {
+  #statements = new Map<string, sqlite.Statement>();
+  #getStatement(source: string): sqlite.Statement {
     let statement = this.#statements.get(source);
     if (statement === undefined) {
       statement = this.prepare(source);
