@@ -35,7 +35,7 @@ export function randomString(): string {
 export function log(...messageParts: string[]): void {
   console.log(
     [
-      Temporal.Now.instant().toString({ fractionalSecondDigits: 3 }),
+      Temporal.Now.instant().toString(),
       ...messageParts,
     ].join(" \t"),
   );

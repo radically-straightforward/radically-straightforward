@@ -26,9 +26,7 @@ if (process.argv[2] === "collect") {
       .split(/[^a-z']+/)
       .filter((word) => word !== "");
     corpus[url] = {
-      collectedAt: Temporal.Now.instant().toString({
-        fractionalSecondDigits: 3,
-      }),
+      collectedAt: Temporal.Now.instant().toString(),
       words,
       html,
     };

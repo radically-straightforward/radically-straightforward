@@ -206,9 +206,7 @@ Execute an asynchronous function in a transaction. The transaction is `exclusive
 ```typescript
 backgroundJob({
     type,
-    startAt = Temporal.Now.instant().toString({
-      fractionalSecondDigits: 3,
-    }),
+    startAt = Temporal.Now.instant().toString(),
     parameters = null,
   }: {
     type: string;

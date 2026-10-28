@@ -201,10 +201,10 @@ test(
           ${"aJobWhichWasLeftBehind"},
           ${Temporal.Now.instant()
             .subtract({ minutes: 20 })
-            .toString({ fractionalSecondDigits: 3 })},
+            .toString()},
           ${Temporal.Now.instant()
             .subtract({ minutes: 15 })
-            .toString({ fractionalSecondDigits: 3 })},
+            .toString()},
           ${0},
           ${JSON.stringify(null)}
         );

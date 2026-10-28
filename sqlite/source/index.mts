@@ -339,7 +339,7 @@ export class Database extends sqlite.DatabaseSync {
    */
   backgroundJob({
     type,
-    startAt = Temporal.Now.instant().toString({ fractionalSecondDigits: 3 }),
+    startAt = Temporal.Now.instant().toString(),
     parameters = null,
   }: {
     type: string;
@@ -397,7 +397,7 @@ export class Database extends sqlite.DatabaseSync {
                 "startedAt" is not null and
                 "startedAt" < ${Temporal.Now.instant()
                   .subtract({ milliseconds: timeout })
-                  .toString({ fractionalSecondDigits: 3 })};
+                  .toString()};
             `,
           )) {
             utilities.log(
@@ -411,9 +411,7 @@ export class Database extends sqlite.DatabaseSync {
               sql`
                 update "_backgroundJobs"
                 set
-                  "startAt" = ${Temporal.Now.instant().toString({
-                    fractionalSecondDigits: 3,
-                  })},
+                  "startAt" = ${Temporal.Now.instant().toString()},
                   "startedAt" = null,
                   "retries" = ${(backgroundJob.retries ?? 0) + 1}
                 where "id" = ${backgroundJob.id};
@@ -466,9 +464,7 @@ export class Database extends sqlite.DatabaseSync {
                 from "_backgroundJobs"
                 where
                   "type" = ${type} and
-                  "startAt" <= ${Temporal.Now.instant().toString({
-                    fractionalSecondDigits: 3,
-                  })} and
+                  "startAt" <= ${Temporal.Now.instant().toString()} and
                   "startedAt" is null and (
                     "retries" is null or
                     "retries" < ${retries}
@@ -481,9 +477,7 @@ export class Database extends sqlite.DatabaseSync {
             this.run(
               sql`
                 update "_backgroundJobs"
-                set "startedAt" = ${Temporal.Now.instant().toString({
-                  fractionalSecondDigits: 3,
-                })}
+                set "startedAt" = ${Temporal.Now.instant().toString()}
                 where "id" = ${backgroundJob.id};
               `,
             );
@@ -532,7 +526,7 @@ export class Database extends sqlite.DatabaseSync {
                     .add({
                       milliseconds: error === "TIMEOUT" ? 0 : retryIn,
                     })
-                    .toString({ fractionalSecondDigits: 3 })},
+                    .toString()},
                   "startedAt" = null,
                   "retries" = ${(backgroundJob.retries ?? 0) + 1}
                 where "id" = ${backgroundJob.id};
@@ -578,9 +572,7 @@ export class Database extends sqlite.DatabaseSync {
               where "type" = ${sqliteBackgroundJobWorkerOptions.type};
             `,
           );
-          const scheduledAt = Temporal.Now.instant().toString({
-            fractionalSecondDigits: 3,
-          });
+          const scheduledAt = Temporal.Now.instant().toString();
           if (
             lastScheduledBackgroundJob === undefined ||
             CronExpressionParser.parse(schedule, {
@@ -669,7 +661,7 @@ export class Database extends sqlite.DatabaseSync {
           values (
             ${key},
             ${value},
-            ${Temporal.Now.instant().toString({ fractionalSecondDigits: 3 })}
+            ${Temporal.Now.instant().toString()}
           );
         `,
       );
@@ -691,9 +683,7 @@ export class Database extends sqlite.DatabaseSync {
       this.run(
         sql`
           update "_cache"
-          set "usedAt" = ${Temporal.Now.instant().toString({
-            fractionalSecondDigits: 3,
-          })}
+          set "usedAt" = ${Temporal.Now.instant().toString()}
           where "id" = ${valueRow.id};
         `,
       );
@@ -722,7 +712,7 @@ export class Database extends sqlite.DatabaseSync {
           values (
             ${key},
             ${value},
-            ${Temporal.Now.instant().toString({ fractionalSecondDigits: 3 })}
+            ${Temporal.Now.instant().toString()}
           );
         `,
       );
@@ -744,9 +734,7 @@ export class Database extends sqlite.DatabaseSync {
       this.run(
         sql`
           update "_cache"
-          set "usedAt" = ${Temporal.Now.instant().toString({
-            fractionalSecondDigits: 3,
-          })}
+          set "usedAt" = ${Temporal.Now.instant().toString()}
           where "id" = ${valueRow.id};
         `,
       );

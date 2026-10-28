@@ -56,7 +56,7 @@ test(
     const dynamicServer = http
       .createServer((request, response) => {
         response.end(
-          `DYNAMIC RESPONSE: ${Temporal.Now.instant().toString({ fractionalSecondDigits: 3 })}`,
+          `DYNAMIC RESPONSE: ${Temporal.Now.instant().toString()}`,
         );
       })
       .listen(18000, "localhost");
