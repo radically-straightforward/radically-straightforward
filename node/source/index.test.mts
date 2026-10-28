@@ -39,16 +39,30 @@ test(
   },
   async () => {
     for (let iteration = 0; iteration < 1000; iteration++) {
-      const interval = node.setInterval({ duration: 3 * 1000 }, () => {});
+      const interval = node.setInterval(
+        {
+          duration: Temporal.Duration.from({ seconds: 3 }).total(
+            "milliseconds",
+          ),
+        },
+        () => {},
+      );
       interval.stop();
       // If background jobs leak ‘process.once("gracefulTermination")’ event listeners, then we get a warning in the console.
     }
 
-    const interval = node.setInterval({ duration: 3 * 1000 }, async () => {
-      console.log("setInterval(): Running ‘function_’...");
-      await timers.setTimeout(3 * 1000);
-      console.log("setInterval(): ...finished running ‘function_’.");
-    });
+    const interval = node.setInterval(
+      {
+        duration: Temporal.Duration.from({ seconds: 3 }).total("milliseconds"),
+      },
+      async () => {
+        console.log("setInterval(): Running ‘function_’...");
+        await timers.setTimeout(
+          Temporal.Duration.from({ seconds: 3 }).total("milliseconds"),
+        );
+        console.log("setInterval(): ...finished running ‘function_’.");
+      },
+    );
     process.on("SIGTSTP", () => {
       interval.run();
     });

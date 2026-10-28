@@ -199,12 +199,8 @@ test(
         )
         values (
           ${"aJobWhichWasLeftBehind"},
-          ${Temporal.Now.instant()
-            .subtract({ minutes: 20 })
-            .toString()},
-          ${Temporal.Now.instant()
-            .subtract({ minutes: 15 })
-            .toString()},
+          ${Temporal.Now.instant().subtract({ minutes: 20 }).toString()},
+          ${Temporal.Now.instant().subtract({ minutes: 15 }).toString()},
           ${0},
           ${JSON.stringify(null)}
         );
@@ -218,11 +214,13 @@ test(
     database.backgroundJobWorker(
       {
         type: "aJobWhichTimesOut",
-        timeout: 1000,
+        timeout: Temporal.Duration.from({ seconds: 1 }).total("milliseconds"),
         retries: 2,
       },
       async () => {
-        await timers.setTimeout(5 * 1000);
+        await timers.setTimeout(
+          Temporal.Duration.from({ seconds: 5 }).total("milliseconds"),
+        );
       },
     );
     database.backgroundJob({
@@ -236,7 +234,7 @@ test(
     database.backgroundJobWorker(
       {
         type: "aJobWhichThrowsAnException",
-        retryIn: 1000,
+        retryIn: Temporal.Duration.from({ seconds: 1 }).total("milliseconds"),
         retries: 2,
       },
       async () => {

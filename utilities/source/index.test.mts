@@ -489,15 +489,22 @@ test(
         : `Run interactive test with ‘node ./build/index.test.mjs "setInterval()"’.`,
   },
   async () => {
-    const interval = utilities.setInterval({ duration: 3 * 1000 }, async () => {
-      console.log("setInterval(): Running ‘function_’...");
-      await utilities.sleep(3 * 1000);
-      console.log("setInterval(): ...finished running ‘function_’.");
-      if (Math.random() < 0.3)
-        throw new Error(
-          "There’s a 30% chance that the ‘function_’ results in error.",
+    const interval = utilities.setInterval(
+      {
+        duration: Temporal.Duration.from({ seconds: 3 }).total("milliseconds"),
+      },
+      async () => {
+        console.log("setInterval(): Running ‘function_’...");
+        await utilities.sleep(
+          Temporal.Duration.from({ seconds: 3 }).total("milliseconds"),
         );
-    });
+        console.log("setInterval(): ...finished running ‘function_’.");
+        if (Math.random() < 0.3)
+          throw new Error(
+            "There’s a 30% chance that the ‘function_’ results in error.",
+          );
+      },
+    );
     process.on("SIGTSTP", () => {
       interval.run();
     });
@@ -511,21 +518,36 @@ test(
 );
 
 test("timeout()", async () => {
-  await utilities.timeout(5000, async () => {
-    await utilities.sleep(1000);
-    console.log("timeout(): Succeeded within the timeout.");
+  await utilities.timeout(
+    Temporal.Duration.from({ seconds: 5 }).total("milliseconds"),
+    async () => {
+      await utilities.sleep(
+        Temporal.Duration.from({ seconds: 1 }).total("milliseconds"),
+      );
+      console.log("timeout(): Succeeded within the timeout.");
+    },
+  );
+  await assert.rejects(async () => {
+    await utilities.timeout(
+      Temporal.Duration.from({ seconds: 5 }).total("milliseconds"),
+      async () => {
+        await utilities.sleep(
+          Temporal.Duration.from({ seconds: 1 }).total("milliseconds"),
+        );
+        throw new Error("timeout(): Failed but didn’t timeout.");
+      },
+    );
   });
   await assert.rejects(async () => {
-    await utilities.timeout(5000, async () => {
-      await utilities.sleep(1000);
-      throw new Error("timeout(): Failed but didn’t timeout.");
-    });
-  });
-  await assert.rejects(async () => {
-    await utilities.timeout(1000, async () => {
-      await utilities.sleep(5000);
-      console.log("timeout(): Timed out but there isn’t a way to stop it.");
-    });
+    await utilities.timeout(
+      Temporal.Duration.from({ seconds: 1 }).total("milliseconds"),
+      async () => {
+        await utilities.sleep(
+          Temporal.Duration.from({ seconds: 5 }).total("milliseconds"),
+        );
+        console.log("timeout(): Timed out but there isn’t a way to stop it.");
+      },
+    );
   });
 });
 
@@ -540,7 +562,9 @@ test(
   async () => {
     const throttledFunction = utilities.throttle(async () => {
       console.log("throttle(): Running ‘function_’...");
-      await utilities.sleep(3 * 1000);
+      await utilities.sleep(
+        Temporal.Duration.from({ seconds: 3 }).total("milliseconds"),
+      );
       console.log("throttle(): ...finished running ‘function_’.");
       if (Math.random() < 0.3)
         throw new Error(

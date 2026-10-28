@@ -368,8 +368,8 @@ export class Database extends sqlite.DatabaseSync {
   backgroundJobWorker<Type>(
     {
       type,
-      timeout = 5 * 60 * 1000,
-      retryIn = 5 * 60 * 1000,
+      timeout = Temporal.Duration.from({ minutes: 5 }).total("milliseconds"),
+      retryIn = Temporal.Duration.from({ minutes: 5 }).total("milliseconds"),
       retries = 10,
       ...nodeSetTimeoutOptions
     }: {
@@ -381,7 +381,10 @@ export class Database extends sqlite.DatabaseSync {
     function_: (parameters: Type) => void | Promise<void>,
   ): ReturnType<typeof node.setInterval> {
     return node.setInterval(
-      { ...nodeSetTimeoutOptions, duration: 5000 },
+      {
+        ...nodeSetTimeoutOptions,
+        duration: Temporal.Duration.from({ seconds: 5 }).total("milliseconds"),
+      },
       async () => {
         this.transaction(() => {
           for (const backgroundJob of this.all<{
@@ -559,7 +562,10 @@ export class Database extends sqlite.DatabaseSync {
   ): void {
     this.backgroundJobWorker(sqliteBackgroundJobWorkerOptions, function_);
     node.setInterval(
-      { ...sqliteBackgroundJobWorkerOptions, duration: 5000 },
+      {
+        ...sqliteBackgroundJobWorkerOptions,
+        duration: Temporal.Duration.from({ seconds: 5 }).total("milliseconds"),
+      },
       () => {
         this.transaction(() => {
           const lastScheduledBackgroundJob = this.get<{

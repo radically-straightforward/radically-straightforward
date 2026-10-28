@@ -7,9 +7,12 @@ import * as utilities from "@radically-straightforward/utilities";
 export function exit(): void {
   if (exit.exiting) return;
   exit.exiting = true;
-  setTimeout(() => {
-    process.exit(1);
-  }, 10 * 1000).unref();
+  setTimeout(
+    () => {
+      process.exit(1);
+    },
+    Temporal.Duration.from({ seconds: 10 }).total("milliseconds"),
+  ).unref();
   process.emit("gracefulTermination" as any);
 }
 exit.exiting = false;
@@ -35,11 +38,16 @@ for (const signal of [
  * import timers from "node:timers/promises";
  * import * as node from "@radically-straightforward/node";
  *
- * node.setInterval({ duration: 3 * 1000 }, async () => {
- *   console.log("setInterval(): Running ‘function_’...");
- *   await timers.setTimeout(3 * 1000);
- *   console.log("setInterval(): ...finished running ‘function_’.");
- * });
+ * node.setInterval(
+ *   { duration: Temporal.Duration.from({ seconds: 3 }).total("milliseconds") },
+ *   async () => {
+ *     console.log("setInterval(): Running ‘function_’...");
+ *     await timers.setTimeout(
+ *       Temporal.Duration.from({ seconds: 3 }).total("milliseconds"),
+ *     );
+ *     console.log("setInterval(): ...finished running ‘function_’.");
+ *   },
+ * );
  * ```
  */
 export function setInterval(

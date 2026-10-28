@@ -364,7 +364,7 @@ export default function server({
               () => {
                 flashes.delete(flashIdentifier);
               },
-              2 * 60 * 1000,
+              Temporal.Duration.from({ minutes: 2 }).total("milliseconds"),
             ).unref();
             response.setCookie!("flash", flashIdentifier, 2 * 60);
             return response;
@@ -431,13 +431,23 @@ export default function server({
             return response;
           };
           const heartbeat = node.setInterval(
-            { duration: 30 * 1000, firstRun: "sync" },
+            {
+              duration: Temporal.Duration.from({ seconds: 30 }).total(
+                "milliseconds",
+              ),
+              firstRun: "sync",
+            },
             () => {
               response.write("\n");
             },
           );
           const periodicUpdates = node.setInterval(
-            { duration: 5 * 60 * 1000, firstRun: "delayed" },
+            {
+              duration: Temporal.Duration.from({ minutes: 5 }).total(
+                "milliseconds",
+              ),
+              firstRun: "delayed",
+            },
             () => {
               liveConnection!.updateResolve!();
             },
@@ -531,10 +541,13 @@ export default function server({
           const liveConnection = {
             id: request.id,
             state: "waitingForConnectionWithoutUpdate",
-            waitingForConnectionTimeout: setTimeout(() => {
-              liveConnections.delete(liveConnection.id);
-              request.log("LIVE CONNECTION", "DELETE");
-            }, 30 * 1000).unref(),
+            waitingForConnectionTimeout: setTimeout(
+              () => {
+                liveConnections.delete(liveConnection.id);
+                request.log("LIVE CONNECTION", "DELETE");
+              },
+              Temporal.Duration.from({ seconds: 30 }).total("milliseconds"),
+            ).unref(),
             URL: request.URL,
           } as const;
           liveConnections.set(liveConnection.id, liveConnection);
@@ -589,7 +602,9 @@ export default function server({
         )
           throw "validation";
         const destinationResponse = await fetch(destination.href, {
-          signal: AbortSignal.timeout(5 * 60 * 1000),
+          signal: AbortSignal.timeout(
+            Temporal.Duration.from({ minutes: 5 }).total("milliseconds"),
+          ),
         });
         const destinationResponseContentType =
           destinationResponse.headers.get("Content-Type");

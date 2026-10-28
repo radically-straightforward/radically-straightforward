@@ -8,9 +8,12 @@ import server from "@radically-straightforward/server";
 import * as serverTypes from "@radically-straightforward/server";
 
 if (!process.stdin.isTTY)
-  setTimeout(() => {
-    process.exit(1);
-  }, 60 * 1000).unref();
+  setTimeout(
+    () => {
+      process.exit(1);
+    },
+    Temporal.Duration.from({ minutes: 1 }).total("milliseconds"),
+  ).unref();
 
 test(async () => {
   const application = server();
@@ -582,11 +585,14 @@ test(async () => {
         .getReader();
       let responseBodyRequestLiveConnection;
       await assert.rejects(async () => {
-        await utilities.timeout(1000, async () => {
-          responseBodyRequestLiveConnection = JSON.parse(
-            (await responseBodyReader.read()).value,
-          ).requestLiveConnection;
-        });
+        await utilities.timeout(
+          Temporal.Duration.from({ seconds: 1 }).total("milliseconds"),
+          async () => {
+            responseBodyRequestLiveConnection = JSON.parse(
+              (await responseBodyReader.read()).value,
+            ).requestLiveConnection;
+          },
+        );
       });
       await fetch("http://localhost:18000/__live-connections", {
         method: "POST",

@@ -55,9 +55,7 @@ test(
 
     const dynamicServer = http
       .createServer((request, response) => {
-        response.end(
-          `DYNAMIC RESPONSE: ${Temporal.Now.instant().toString()}`,
-        );
+        response.end(`DYNAMIC RESPONSE: ${Temporal.Now.instant().toString()}`);
       })
       .listen(18000, "localhost");
 
@@ -68,7 +66,9 @@ test(
       ],
     });
 
-    await timers.setTimeout(2 * 1000);
+    await timers.setTimeout(
+      Temporal.Duration.from({ seconds: 2 }).total("milliseconds"),
+    );
 
     {
       const response = await fetch("https://localhost/example.css");
@@ -150,7 +150,9 @@ test(
 
     dynamicServer.close();
 
-    await timers.setTimeout(2 * 1000);
+    await timers.setTimeout(
+      Temporal.Duration.from({ seconds: 2 }).total("milliseconds"),
+    );
 
     {
       const response = await fetch("https://localhost/");

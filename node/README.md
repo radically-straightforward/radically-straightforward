@@ -73,11 +73,16 @@ This is an extension of [`@radically-straightforward/utilities`](https://github.
 import timers from "node:timers/promises";
 import * as node from "@radically-straightforward/node";
 
-node.setInterval({ duration: 3 * 1000 }, async () => {
-  console.log("setInterval(): Running ‘function_’...");
-  await timers.setTimeout(3 * 1000);
-  console.log("setInterval(): ...finished running ‘function_’.");
-});
+node.setInterval(
+  { duration: Temporal.Duration.from({ seconds: 3 }).total("milliseconds") },
+  async () => {
+    console.log("setInterval(): Running ‘function_’...");
+    await timers.setTimeout(
+      Temporal.Duration.from({ seconds: 3 }).total("milliseconds"),
+    );
+    console.log("setInterval(): ...finished running ‘function_’.");
+  },
+);
 ```
 
 ### `childProcessKeepAlive()`
