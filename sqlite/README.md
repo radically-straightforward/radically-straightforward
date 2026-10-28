@@ -251,8 +251,12 @@ This method adds a background job to the queue, and `backgroundJobWorker()` defi
 backgroundJobWorker<Type>(
     {
       type,
-      timeout = Temporal.Duration.from({ minutes: 5 }).total("milliseconds"),
-      retryIn = Temporal.Duration.from({ minutes: 5 }).total("milliseconds"),
+      timeout = Temporal.Duration.from({
+        minutes: 5,
+      }).total("milliseconds"),
+      retryIn = Temporal.Duration.from({
+        minutes: 5,
+      }).total("milliseconds"),
       retries = 10,
       ...nodeSetTimeoutOptions
     }: {

@@ -29,7 +29,7 @@
   },
   "dependencies": {
     "@radically-straightforward/node": "^3.2.0",
-    "@radically-straightforward/utilities": "^2.0.28",
+    "@radically-straightforward/utilities": "^2.0.30",
     "cron-parser": "^5.10.2"
   },
   "devDependencies": {
@@ -41,7 +41,7 @@
     "typescript": "^7.0.2"
   },
   "allowScripts": {
-    "@radically-straightforward/typescript@1.0.5": true
+    "@radically-straightforward/typescript@1.0.6": true
   },
   "prettier": {}
 }
