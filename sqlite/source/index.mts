@@ -764,7 +764,9 @@ export class Database extends sqlite.Database {
  */
 export type Query = {
   source: string;
-  parameters: (null | number | bigint | string | Buffer)[];
+  parameters: (
+    null | undefined | number | bigint | boolean | string | Buffer
+  )[];
 };
 
 /**
@@ -786,10 +788,14 @@ export type Query = {
  */
 export default function sql(
   templateStrings: TemplateStringsArray,
-  ...substitutions: (null | number | bigint | string | Buffer | Query)[]
+  ...substitutions: (
+    null | undefined | number | bigint | boolean | string | Buffer | Query
+  )[]
 ): Query {
   let source = "";
-  const parameters = new Array<null | number | bigint | string | Buffer>();
+  const parameters = new Array<
+    null | undefined | number | bigint | boolean | string | Buffer
+  >();
   for (let index = 0; index < substitutions.length; index++) {
     const templateString = templateStrings[index];
     const substitution = substitutions[index];
