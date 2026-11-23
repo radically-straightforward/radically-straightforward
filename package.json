@@ -18,7 +18,11 @@
     "css",
     "tagged template",
     "template literal",
-    "design system"
+    "design system",
+    "documentation",
+    "typescript",
+    "markdown",
+    "utilities"
   ],
   "homepage": "https://github.com/radically-straightforward/radically-straightforward",
   "repository": "https://github.com/radically-straightforward/radically-straightforward",
@@ -36,6 +40,7 @@
   },
   "bin": {
     "radically-straightforward--build": "./build/build.mjs",
+    "radically-straightforward--documentation": "./build/documentation.mjs",
     "caddy": "caddy"
   },
   "exports": {
