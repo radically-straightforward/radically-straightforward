@@ -1,14 +1,14 @@
-# Radically Straightforward · Cryptography
+## Radically Straightforward · Cryptography
 
 **🔐 Secure and easy to use cryptographic utilities**
 
-## Installation
+### Installation
 
 ```console
 $ npm install @radically-straightforward/cryptography
 ```
 
-## Usage
+### Usage
 
 ```typescript
 import * as cryptography from "@radically-straightforward/cryptography";
@@ -16,49 +16,49 @@ import * as cryptography from "@radically-straightforward/cryptography";
 
 <!-- DOCUMENTATION START: ./source/index.mts -->
 
-### `SymmetricEncryption`
+#### `SymmetricEncryption`
 
 ```typescript
 export class SymmetricEncryption;
 ```
 
-#### `SymmetricEncryption.generateKey()`
+##### `SymmetricEncryption.generateKey()`
 
 ```typescript
 static async generateKey(): Promise<crypto.KeyObject>;
 ```
 
-#### `SymmetricEncryption.exportKey()`
+##### `SymmetricEncryption.exportKey()`
 
 ```typescript
 static exportKey(key: crypto.KeyObject): string;
 ```
 
-#### `SymmetricEncryption.importKey()`
+##### `SymmetricEncryption.importKey()`
 
 ```typescript
 static importKey(keyString: string): crypto.KeyObject;
 ```
 
-#### `SymmetricEncryption.encrypt()`
+##### `SymmetricEncryption.encrypt()`
 
 ```typescript
 static encrypt(key: crypto.KeyObject, plainText: string): string;
 ```
 
-#### `SymmetricEncryption.decrypt()`
+##### `SymmetricEncryption.decrypt()`
 
 ```typescript
 static decrypt(key: crypto.KeyObject, encryptedText: string): string;
 ```
 
-### `AsymmetricEncryption`
+#### `AsymmetricEncryption`
 
 ```typescript
 export class AsymmetricEncryption;
 ```
 
-#### `AsymmetricEncryption.generateKeyPair()`
+##### `AsymmetricEncryption.generateKeyPair()`
 
 ```typescript
 static async generateKeyPair(): Promise<{
@@ -67,37 +67,37 @@ static async generateKeyPair(): Promise<{
   }>;
 ```
 
-### `TokenHash`
+#### `TokenHash`
 
 ```typescript
 export class TokenHash;
 ```
 
-#### `TokenHash.hash()`
+##### `TokenHash.hash()`
 
 ```typescript
 static hash(token: string): string;
 ```
 
-#### `TokenHash.verify()`
+##### `TokenHash.verify()`
 
 ```typescript
 static verify(hash: string, token: string): boolean;
 ```
 
-### `PasswordHash`
+#### `PasswordHash`
 
 ```typescript
 export class PasswordHash;
 ```
 
-#### `PasswordHash.hash()`
+##### `PasswordHash.hash()`
 
 ```typescript
 static async hash(password: string): Promise<string>;
 ```
 
-#### `PasswordHash.verify()`
+##### `PasswordHash.verify()`
 
 ```typescript
 static async verify(

@@ -1,8 +1,8 @@
-# Radically Straightforward · HTML
+## Radically Straightforward · HTML
 
 **📄 HTML in [Tagged Templates](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates)**
 
-## Installation
+### Installation
 
 ```console
 $ npm install @radically-straightforward/html
@@ -20,7 +20,7 @@ $ npm install @radically-straightforward/html
 
 > **Note:** This tool is primarily designed for rendering HTML on the server with Node.js, but it also works in the browser.
 
-## Usage
+### Usage
 
 ```typescript
 import html, { HTML } from "@radically-straightforward/html";
@@ -29,7 +29,7 @@ import * as htmlUtilities from "@radically-straightforward/html";
 
 <!-- DOCUMENTATION START: ./source/index.mts -->
 
-### `HTML`
+#### `HTML`
 
 ```typescript
 export type HTML = string;
@@ -37,7 +37,7 @@ export type HTML = string;
 
 A type alias to make your type annotations more specific.
 
-### `html()`
+#### `html()`
 
 ```typescript
 export default function html(
@@ -155,7 +155,7 @@ html`<p>${["Leandro", " ", "Facchinetti"]}</p>`;
 > // `
 > ```
 
-### `sanitize()`
+#### `sanitize()`
 
 ```typescript
 export function sanitize(
@@ -178,7 +178,7 @@ sanitize.replacement = "�";
 
 > **Note:** Even this sanitization isn’t enough in certain contexts, for example, HTML attributes without quotes (`<a href=${sanitize(___)}>`) could still lead to XSS attacks.
 
-### `escape()`
+#### `escape()`
 
 ```typescript
 export function escape(text: string): string;
@@ -220,7 +220,7 @@ What sets this implementation apart from existing ones are the following:
 - <https://wonko.com/post/html-escaping/>
 - <https://stackoverflow.com/questions/7918868/how-to-escape-xml-entities-in-javascript>
 
-### `invalidXMLCharacters`
+#### `invalidXMLCharacters`
 
 ```typescript
 export const invalidXMLCharacters: RegExp;
@@ -257,9 +257,9 @@ someUserInput.match(invalidXMLCharacters); // Detect whether there are invalid X
 
 <!-- DOCUMENTATION END: ./source/index.mts -->
 
-## Related Work
+### Related Work
 
-### [JSX](https://facebook.github.io/jsx/)
+#### [JSX](https://facebook.github.io/jsx/)
 
 - JSX requires you to deviate from plain HTML in some edge cases, for example, `class="___"` becomes `className="___"`, because the HTML embedded in JavaScript with JSX is turned into function calls and `class` is a reserved word in JavaScript. `@radically-straightforward/html` doesn’t run into this issue, because HTML is treated as strings.
 
@@ -269,22 +269,22 @@ someUserInput.match(invalidXMLCharacters); // Detect whether there are invalid X
 
 - JSX requires an extra compilation step. Admittedly, so does idiomatic use of `@radically-straightforward/css` and `@radically-straightforward/javascript` through [`@radically-straightforward/build`](https://github.com/radically-straightforward/radically-straightforward/tree/main/build).
 
-### [`html-template-tag`](https://www.npmjs.com/package/html-template-tag)
+#### [`html-template-tag`](https://www.npmjs.com/package/html-template-tag)
 
 - Was a major inspiration for this. Its design is simple and great. In particular, I love (and stole) the idea of using `$${___}` for opting out of sanitization.
 
 - [Doesn’t encode arrays by default](https://github.com/AntonioVdlC/html-template-tag/issues/10).
 
-### [`common-tags`](https://www.npmjs.com/package/common-tags)
+#### [`common-tags`](https://www.npmjs.com/package/common-tags)
 
 - Doesn’t encode interpolated values by default.
 
 - Uses the `safeHtml` tag, which isn’t recognized by Prettier or the Visual Studio Code extension es6-string-html extension.
 
-### [`escape-html-template-tag`](https://www.npmjs.com/package/escape-html-template-tag)
+#### [`escape-html-template-tag`](https://www.npmjs.com/package/escape-html-template-tag)
 
 - Less ergonomic API with `escapeHtml.safe()` and `escapeHtml.join()` instead of the `$${}` trick.
 
-### [`lit-html`](https://www.npmjs.com/package/lit-html), [`nanohtml`](https://www.npmjs.com/package/nanohtml), [`htm`](https://www.npmjs.com/package/htm), and [`viperhtml`](https://www.npmjs.com/package/viperhtml)
+#### [`lit-html`](https://www.npmjs.com/package/lit-html), [`nanohtml`](https://www.npmjs.com/package/nanohtml), [`htm`](https://www.npmjs.com/package/htm), and [`viperhtml`](https://www.npmjs.com/package/viperhtml)
 
 - Have the notion of virtual DOM instead of simple string concatenation.

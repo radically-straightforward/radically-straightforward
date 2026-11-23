@@ -1,14 +1,14 @@
-# Radically Straightforward · Documentation
+## Radically Straightforward · Documentation
 
 **📚 Extract documentation from TypeScript source files to Markdown**
 
-## Installation
+### Installation
 
 ```console
 $ npm install --save-dev @radically-straightforward/documentation
 ```
 
-## Usage
+### Usage
 
 Document your TypeScript code with comments of the form `/** ... */` containing Markdown (not JSDoc) above `export`ed function declarations, variable declarations, class declarations, and TypeScript types alias declarations, for example:
 
@@ -66,13 +66,13 @@ In your documentation, include directives, for example:
 `README.md`
 
 ```markdown
-# Example of \`@radically-straightforward/documentation\`
+## Example of \`@radically-straightforward/documentation\`
 
-## Extract TypeScript Documentation
+### Extract TypeScript Documentation
 
 <!-- DOCUMENTATION: ./index.mts -->
 
-## Run Command
+### Run Command
 
 <!-- DOCUMENTATION: $ tail -n 1 ./index.mts -->
 ```
@@ -101,9 +101,9 @@ You must rerun this tool when the TypeScript files are modified. We suggest incl
 }
 ```
 
-## Related Work
+### Related Work
 
-### [TSDoc](https://tsdoc.org/)
+#### [TSDoc](https://tsdoc.org/)
 
 TSDoc is based on JSDoc tags, for example, `@param`, `@returns`, and so forth. In this tool we avoid JSDoc markup and use only Markdown, because:
 
@@ -111,6 +111,6 @@ TSDoc is based on JSDoc tags, for example, `@param`, `@returns`, and so forth. I
 2. Sometimes JSDoc and Markdown interact unpredictably.
 3. Most of the benefit of JSDoc is in informing types, which is subsumed by TypeScript.
 
-### [TypeDoc](https://typedoc.org/)
+#### [TypeDoc](https://typedoc.org/)
 
 TypeDoc, in conjunction with [`typedoc-plugin-markdown`](https://www.npmjs.com/package/typedoc-plugin-markdown), does something very similar to this tool, but it relies on JSDoc tags and we found the formatting that it produces to be a bit clunky—we prefer to keep the TypeScript syntax which is well-known. Also, we added a directive to run command lines, which are helpful, for example, when documenting command-line tools.

@@ -1,14 +1,14 @@
-# Radically Straightforward · Package
+## Radically Straightforward · Package
 
 **📦 Package a Node.js application**
 
-## Installation
+### Installation
 
 ```console
 $ npm install --save-dev @radically-straightforward/package
 ```
 
-## Usage
+### Usage
 
 First, prepare your application for packaging. This may include running `npm ci`, `npm run prepare`, and so forth. You may also want to remove directories and files that shouldn’t be distributed, for example, `.git`, `.env`, and so forth.
 
@@ -46,7 +46,7 @@ And the following is an example of calling the application in macOS or Linux:
 $ ./example-application/example-application examples of some extra command-line arguments
 ```
 
-## How It Works
+### How It Works
 
 First `@radically-straightforward/package` cleans up development dependencies and duplicate dependencies with `env NODE_ENV=production npm dedupe`.
 
@@ -56,9 +56,9 @@ Finally `@radically-straightforward/package` creates a `.zip` (Windows) or a `.t
 
 > **Note:** The `$PACKAGE` environment variable is set to the directory containing your application.
 
-## Related Work
+### Related Work
 
-### [`caxa`](https://www.npmjs.com/package/caxa)
+#### [`caxa`](https://www.npmjs.com/package/caxa)
 
 `@radically-straightforward/package` is the evolution of `caxa`.
 
@@ -78,7 +78,7 @@ The most notable difference between `caxa` and `@radically-straightforward/packa
 
 - In macOS and Linux, `@radically-straightforward/package` calls the underlying application with `exec`, replacing the current process instead of creating a child process. This simplifies the process tree and solves issues related to forwarding signals. Unfortunately Windows doesn’t support `exec`, so a child process is still used in that case.
 
-### [`pkg`](https://www.npmjs.com/package/pkg)
+#### [`pkg`](https://www.npmjs.com/package/pkg)
 
 The core issue with packaging Node.js applications into binaries are modules written in C/C++. The Node.js binary insists on loading those modules from the filesystem, so your application ends up having to be present as multiple files in the filesystem.
 

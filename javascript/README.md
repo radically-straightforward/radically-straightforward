@@ -1,8 +1,8 @@
-# Radically Straightforward · JavaScript
+## Radically Straightforward · JavaScript
 
 **⚙️ Browser JavaScript in [Tagged Templates](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates)**
 
-## Installation
+### Installation
 
 ```console
 $ npm install --save-dev @radically-straightforward/javascript
@@ -12,7 +12,7 @@ $ npm install --save-dev @radically-straightforward/javascript
 
 > **Note:** We recommend the **[ES6 String HTML](https://marketplace.visualstudio.com/items?itemName=Tobermory.es6-string-html)** Visual Studio Code extension to syntax highlight browser JavaScript in tagged templates.
 
-## Usage
+### Usage
 
 ```typescript
 import javascript, { JavaScript } from "@radically-straightforward/javascript";
@@ -20,7 +20,7 @@ import javascript, { JavaScript } from "@radically-straightforward/javascript";
 
 <!-- DOCUMENTATION START: ./source/index.mts -->
 
-### `JavaScript`
+#### `JavaScript`
 
 ```typescript
 export type JavaScript = string;
@@ -28,7 +28,7 @@ export type JavaScript = string;
 
 A type alias to make your type annotations more specific.
 
-### `javascript()`
+#### `javascript()`
 
 ```typescript
 export default function javascript(
@@ -49,7 +49,7 @@ javascript`
 
 <!-- DOCUMENTATION END: ./source/index.mts -->
 
-## Browser JavaScript
+### Browser JavaScript
 
 ```typescript
 css`
@@ -63,7 +63,7 @@ javascript`
 
 Importing this module enables the following features:
 
-### Live Navigation
+#### Live Navigation
 
 Detect that the user is following a link, submitting a form, or navigating in browser history and overwrite the browser’s default behavior: instead of loading an entire new page, `morph()` the current page into the new one. This speeds up navigation because CSS and browser JavaScript are preserved. Also, it allows for preserving some browser state (for example, scroll position on a sidebar) through careful use of the same `key="___"` attribute across pages.
 
@@ -91,13 +91,13 @@ If the pages include the `<meta name="version" content="___" />` meta tag and th
 
 When loading a new page, a progress bar is displayed on an element with `key="progress-bar"` that is the last child of `<body>`. This element may be styled via CSS.
 
-### Code Execution through the ``javascript="${javascript`___`}"`` Attribute
+#### Code Execution through the ``javascript="${javascript`___`}"`` Attribute
 
 When the page is loaded, the browser JavaScript in the ``javascript="${javascript`___`}"`` attribute is executed. This is made to work along with the [`@radically-straightforward/build`](https://github.com/radically-straightforward/radically-straightforward/tree/main/build) package, which extracts browser JavaScript from the server code.
 
 The browser JavaScript in ``javascript="${javascript`___`}"`` attributes may run on the same element on Live Navigation and on Live Connection updates. If you used something like `addEventListener()` the same event listener would be added repeated. Instead, you should use something like the `onclick` property.
 
-### Custom Form Validation
+#### Custom Form Validation
 
 The default browser form validation is limited in many ways:
 
@@ -109,17 +109,17 @@ The default browser form validation is limited in many ways:
 
 `@radically-straightforward/javascript` overwrites the default browser behavior and introduces a custom validation mechanism. See `validate()` for more information.
 
-### Warn about Unsaved Changes before Leaving the Page
+#### Warn about Unsaved Changes before Leaving the Page
 
 If the user has filled a form but hasn’t submitted it and they try to leave the page, then `@radically-straightforward/javascript` warns that they will lose data. See `isModified()` for more information.
 
-### Add support for the `element.onfocusin` and `element.onfocusout` event handler properties
+#### Add support for the `element.onfocusin` and `element.onfocusout` event handler properties
 
 Unlike most events, browsers don’t support handling the [`focusin`](https://developer.mozilla.org/en-US/docs/Web/API/Element/focusin_event) and [`focusout`](https://developer.mozilla.org/en-US/docs/Web/API/Element/focusout_event) events with `element.onfocusin`/`element.onfocusout` properties—browsers require the use of [`addEventListener()`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener). We add support for these properties, which are convenient because: 1. They bubble, unlike the related [`focus`](https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event) and [`blur`](https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event) events; and 2. Setting event handler properties is idempotent, which is required by `javascript="___"` snippets.
 
 <!-- DOCUMENTATION START: ./static/index.mjs -->
 
-### `liveConnection()`
+#### `liveConnection()`
 
 ```typescript
 export async function liveConnection(
@@ -166,7 +166,7 @@ html`
 `;
 ```
 
-### `mount()`
+#### `mount()`
 
 ```typescript
 export function mount(element, content);
@@ -174,7 +174,7 @@ export function mount(element, content);
 
 `morph()` the `element` container to include `content`. `execute()` the browser JavaScript in the `element`. Protect the `element` from changing in Live Connection updates.
 
-### `execute()`
+#### `execute()`
 
 ```typescript
 export function execute(element);
@@ -195,7 +195,7 @@ javascript.execute(
 );
 ```
 
-### `stringToElements()`
+#### `stringToElements()`
 
 ```typescript
 export function stringToElements(string, { svg = false } = {});
@@ -203,7 +203,7 @@ export function stringToElements(string, { svg = false } = {});
 
 Convert a string into a DOM element. The string may have multiple siblings without a common parent, so `stringToElements()` returns a `<div>` containing the elements. If `svg` is `true`, then the element is created in the SVG namespace, which is necessary for SVG elements to be drawn by the browser, and the container is an `<svg>` tag instead of a `<div>`.
 
-### `stringToElement()`
+#### `stringToElement()`
 
 ```typescript
 export function stringToElement(string, options = {});
@@ -211,7 +211,7 @@ export function stringToElement(string, options = {});
 
 A specialized version of `stringToElements()` for when the `string` is a single element and the wrapper `<div>` is unnecessary.
 
-### `isModified()`
+#### `isModified()`
 
 ```typescript
 export function isModified(
@@ -228,7 +228,7 @@ You may set the `disabled` attribute on a parent element to disable an entire su
 
 `isModified()` powers the “Your changes will be lost if you continue.” dialog that `@radically-straightforward/javascript` enables by default and the part of `morph()` that updates `<input>`s and `<textarea>`s. You may use `isModified()` in features such as only showing an “Update” button in case there is a form input that has been modified.
 
-### `reset()`
+#### `reset()`
 
 ```typescript
 export function reset(element, { includeSubforms = false } = {});
@@ -236,7 +236,7 @@ export function reset(element, { includeSubforms = false } = {});
 
 Reset form fields from `element` and its `children()` using their `defaultValue` and `defaultChecked` properties, including dispatching the `input` event.
 
-### `validate()`
+#### `validate()`
 
 ```typescript
 export function validate(element, { includeSubforms = false } = {});
@@ -270,7 +270,7 @@ html`
 
 `validate()` powers the custom validation that `@radically-straightforward/javascript` enables by default.
 
-### `ValidationError`
+#### `ValidationError`
 
 ```typescript
 export class ValidationError extends Error;
@@ -278,7 +278,7 @@ export class ValidationError extends Error;
 
 Custom error class for `validate()`.
 
-### `serialize()`
+#### `serialize()`
 
 ```typescript
 export function serialize(element, { includeSubforms = false } = {});
@@ -290,7 +290,7 @@ You may set the `disabled` attribute on a parent element to disable an entire su
 
 Other than that, `serialize()` follows the behavior of `new FormData(form)`.
 
-### `stateAdd()`
+#### `stateAdd()`
 
 ```typescript
 export function stateAdd(element, token);
@@ -304,7 +304,7 @@ The `state="___"` attribute is similar to the `class="___"` attribute, and the `
 
 The `state="___"` attribute is different from the `style="___"` attribute in that `state="___"` contains `token`s which may be addressed in CSS with the `[state~="___"]` selector and `style="___"` contains CSS directly.
 
-### `stateRemove()`
+#### `stateRemove()`
 
 ```typescript
 export function stateRemove(element, token);
@@ -312,7 +312,7 @@ export function stateRemove(element, token);
 
 See `stateAdd()`.
 
-### `stateToggle()`
+#### `stateToggle()`
 
 ```typescript
 export function stateToggle(element, token);
@@ -320,7 +320,7 @@ export function stateToggle(element, token);
 
 See `stateAdd()`.
 
-### `popover()`
+#### `popover()`
 
 ```typescript
 export function popover({
@@ -389,7 +389,7 @@ This is inspired by the [Popover API](https://developer.mozilla.org/en-US/docs/W
 
 We use [Floating UI](https://floating-ui.com/) for positioning and provide an API reminiscent of the discontinued [Tippy.js](https://atomiks.github.io/tippyjs/). The major difference is that in Tippy.js the `content` is kept out of the DOM while the popover is hidden, while we keep the `target` in the DOM (just hidden). This allows, for example, the popover to contain form fields which are submitted on form submission, and it makes inspecting and debugging easier. We also support fewer features and less customization, for example, there isn’t the concept of `interactive` separate of `trigger`, so you can’t create an interactive `"hover"` popover.
 
-### `parents()`
+#### `parents()`
 
 ```typescript
 export function parents(element);
@@ -397,7 +397,7 @@ export function parents(element);
 
 Returns an array of parents, including `element` itself.
 
-### `children()`
+#### `children()`
 
 ```typescript
 export function children(element, { includeSubforms = true } = {});
@@ -405,7 +405,7 @@ export function children(element, { includeSubforms = true } = {});
 
 Returns an array of children, including `element` itself.
 
-### `nextSiblings()`
+#### `nextSiblings()`
 
 ```typescript
 export function nextSiblings(element);
@@ -413,7 +413,7 @@ export function nextSiblings(element);
 
 Returns an array of sibling elements, including `element` itself.
 
-### `previousSiblings()`
+#### `previousSiblings()`
 
 ```typescript
 export function previousSiblings(element);
@@ -421,7 +421,7 @@ export function previousSiblings(element);
 
 Returns an array of sibling elements, including `element` itself.
 
-### `setInterval()`
+#### `setInterval()`
 
 ```typescript
 export function setInterval(
@@ -442,7 +442,7 @@ The interval object which offers the `run()` and `stop()` methods is available a
 
 See, for example, `relativizeDateTimeElement()`, which uses `setInterval()` to periodically update a relative datetime, for example, “2 hours ago”.
 
-### `isAppleDevice`
+#### `isAppleDevice`
 
 ```typescript
 export const isAppleDevice;
@@ -450,7 +450,7 @@ export const isAppleDevice;
 
 Source: <https://github.com/ccampbell/mousetrap/blob/2f9a476ba6158ba69763e4fcf914966cc72ef433/mousetrap.js#L135>
 
-### `isSafari`
+#### `isSafari`
 
 ```typescript
 export const isSafari;
@@ -458,7 +458,7 @@ export const isSafari;
 
 Source: <https://github.com/DamonOehlman/detect-browser/blob/546e6f1348375d8a486f21da07b20717267f6c49/src/index.ts#L166>
 
-### `isPhysicalKeyboard`
+#### `isPhysicalKeyboard`
 
 ```typescript
 export let isPhysicalKeyboard;
@@ -466,7 +466,7 @@ export let isPhysicalKeyboard;
 
 Whether the user has a physical keyboard or a virtual keyboard on a phone screen. This isn’t 100% reliable, because it works by detecting presses of modifiers keys (for example, `control`), but it works well enough.
 
-### `shiftKey`
+#### `shiftKey`
 
 ```typescript
 export let shiftKey;
@@ -474,7 +474,7 @@ export let shiftKey;
 
 Whether the shift key is being held. Useful for events such as `paste`, which don’t include the state of modifier keys.
 
-### `isTouch`
+#### `isTouch`
 
 ```typescript
 export let isTouch;

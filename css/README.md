@@ -1,8 +1,8 @@
-# Radically Straightforward · CSS
+## Radically Straightforward · CSS
 
 **💄 CSS in [Tagged Templates](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates)**
 
-## Installation
+### Installation
 
 ```console
 $ npm install --save-dev @radically-straightforward/css
@@ -16,7 +16,7 @@ $ npm install --save-dev @radically-straightforward/css
 >
 > **[Prettier - Code formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode):** A [Visual Studio Code](https://code.visualstudio.com/) extension to use Prettier more ergonomically.
 
-## Usage
+### Usage
 
 ```typescript
 import css, { CSS } from "@radically-straightforward/css";
@@ -24,7 +24,7 @@ import css, { CSS } from "@radically-straightforward/css";
 
 <!-- DOCUMENTATION START: ./source/index.mts -->
 
-### `CSS`
+#### `CSS`
 
 ```typescript
 export type CSS = string;
@@ -32,7 +32,7 @@ export type CSS = string;
 
 A type alias to make your type annotations more specific.
 
-### `css()`
+#### `css()`
 
 ```typescript
 export default function css(
@@ -69,7 +69,7 @@ css`
 
 <!-- DOCUMENTATION END: ./source/index.mts -->
 
-### CSS Framework
+#### CSS Framework
 
 Beyond the tagged template to define CSS in JavaScript, `@radically-straightforward/css` also includes a CSS framework featuring a CSS reset, a design system, and helper classes.
 
@@ -110,9 +110,9 @@ To use this framework:
 
 4. (Optional but recommended) Transpile for broader browser support and bundle your CSS. This framework uses modern CSS features, for example, CSS Nesting and properties that need to be prefixed. We recommend [`@radically-straightforward/build`](https://npm.im/@radically-straightforward/build).
 
-## Related Work
+### Related Work
 
-### [Tailwind](https://tailwindcss.com/)
+#### [Tailwind](https://tailwindcss.com/)
 
 `@radically-straightforward/css` follows some of the ideas popularized by Tailwind:
 
@@ -144,6 +144,6 @@ But `@radically-straightforward/css` is different from Tailwind in how it solves
 
 > **Note:** [Tailwind’s documentation](https://tailwindcss.com/docs/installation) is fantastic and worth the read. It’s a great supplement to [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS), full of examples, and concentrates the most useful CSS properties all in one place. And it includes the CSS version of everything, so you can skip over the Tailwind classes and still benefit from the documentation.
 
-### [Open Props](https://open-props.style)
+#### [Open Props](https://open-props.style)
 
 It’s a design system similar in spirit to the one included in `@radically-straightforward/css`, in the sense that it’s also presented a CSS variables. Open Props takes the approach of normalizing CSS across browsers, instead of resetting browser styles; it comes with more transitions and animations, and fewer sizes. It also comes with an approach of fixed breakpoints, while in `@radically-straightforward/css`’s style we prefer to use breakpoints case-by-case.

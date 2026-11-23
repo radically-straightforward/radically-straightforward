@@ -1,14 +1,14 @@
-# Radically Straightforward · Examples
+## Radically Straightforward · Examples
 
 **🥸 Example data for testing**
 
-## Installation
+### Installation
 
 ```console
 $ npm install @radically-straightforward/examples
 ```
 
-## Usage
+### Usage
 
 ```typescript
 import * as examples from "./index.mjs";
@@ -16,7 +16,7 @@ import * as examples from "./index.mjs";
 
 <!-- DOCUMENTATION START: ./source/index.mts -->
 
-### `name()`
+#### `name()`
 
 ```typescript
 export function name(): string;
@@ -29,7 +29,7 @@ Examples of names of people.
 - **First names:** https://www.ssa.gov/oact/babynames/decades/century.html
 - **Last names:** https://www.thoughtco.com/most-common-us-surnames-1422656
 
-### `text()`
+#### `text()`
 
 ```typescript
 export function text({
@@ -92,14 +92,14 @@ The default `model` mostly talks about food. You may train your own `model` on o
 
 <!-- DOCUMENTATION END: ./source/index.mts -->
 
-### Avatars
+#### Avatars
 
 The folder `avatars/` contains 263 examples of faces.
 
 These people don’t exist, the faces were collected from https://github.com/NVlabs/stylegan2 / https://drive.google.com/drive/folders/1mTeo3J3Jo6aYImBshLM6XRl_Ua8fqgVW and resized to 256×256px with `avatars/index.mjs`.
 
-## Related Work
+### Related Work
 
-### [Faker](https://www.npmjs.com/package/@faker-js/faker), [casual](https://www.npmjs.com/package/casual), and so forth
+#### [Faker](https://www.npmjs.com/package/@faker-js/faker), [casual](https://www.npmjs.com/package/casual), and so forth
 
 These other libraries don’t include text that can be trained on arbitrary topics and avatars.

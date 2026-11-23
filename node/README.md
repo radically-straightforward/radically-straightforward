@@ -1,20 +1,20 @@
-# Radically Straightforward · Node
+## Radically Straightforward · Node
 
 **🔨 Utilities for Node.js**
 
-## Installation
+### Installation
 
 ```console
 $ npm install @radically-straightforward/node
 ```
 
-## Usage
+### Usage
 
 ```typescript
 import * as node from "@radically-straightforward/node";
 ```
 
-### Graceful Termination
+#### Graceful Termination
 
 Importing `@radically-straightforward/node` enables graceful termination, which gives your application the opportunity to clean up resources before exiting.
 
@@ -48,7 +48,7 @@ After the `"gracefulTermination"` event is emitted, if the application doesn’t
 
 <!-- DOCUMENTATION START: ./source/index.mts -->
 
-### `exit()`
+#### `exit()`
 
 ```typescript
 export function exit(): void;
@@ -56,7 +56,7 @@ export function exit(): void;
 
 `exit()` emits the `"gracefulTermination"` event. Upon this event, the application must finish operations that are in progress (for example, finish answering to HTTP requests) and empty the event loop by closing HTTP servers, clearing timeouts, and so forth. If the application is still running 10 seconds after `exit()` is called, then it’s terminated forcefully with `process.exit(1)`.
 
-### `setInterval()`
+#### `setInterval()`
 
 ```typescript
 export function setInterval(
@@ -85,7 +85,7 @@ node.setInterval(
 );
 ```
 
-### `childProcessKeepAlive()`
+#### `childProcessKeepAlive()`
 
 ```typescript
 export function childProcessKeepAlive(

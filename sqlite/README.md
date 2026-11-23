@@ -1,8 +1,8 @@
-# Radically Straightforward · SQLite
+## Radically Straightforward · SQLite
 
 **🗃️ SQLite with tagged templates, migrations, and other utilities**
 
-## Installation
+### Installation
 
 ```console
 $ npm install @radically-straightforward/sqlite
@@ -12,7 +12,7 @@ $ npm install @radically-straightforward/sqlite
 
 > **Note:** We recommend **[DBeaver](https://dbeaver.io/)** to interact with the database, including visualizing the current schema (including an automatically generated entity–relationship diagram), testing queries, and so forth.
 
-## Usage
+### Usage
 
 ```typescript
 import sql, { Database } from "@radically-straightforward/sqlite";
@@ -20,7 +20,7 @@ import sql, { Database } from "@radically-straightforward/sqlite";
 
 <!-- DOCUMENTATION START: ./source/index.mts -->
 
-### `Database`
+#### `Database`
 
 ```typescript
 export class Database extends sqlite.DatabaseSync;
@@ -72,7 +72,7 @@ An extension of `node:sqlite`’s `DatabaseSync` which adds the following featur
 
 8. A caching mechanism.
 
-#### `Database.loadExtension()`
+##### `Database.loadExtension()`
 
 ```typescript
 loadExtension(extension: string): this;
@@ -80,7 +80,7 @@ loadExtension(extension: string): this;
 
 Load an SQLite extension and disable loading extensions afterward. This is a security measure to avoid loading malicious extensions through SQL injection, for example, `select load_extension('malicious.so');`).
 
-#### `Database.migrate()`
+##### `Database.migrate()`
 
 ```typescript
 async migrate(
@@ -135,7 +135,7 @@ A migration may be:
 
 7. The migration system sets several `pragma`s that make SQLite better suited for running on the server, avoiding the `SQLITE_BUSY` error. See <https://kerkour.com/sqlite-for-servers>.
 
-#### `Database.execute()`
+##### `Database.execute()`
 
 ```typescript
 execute(query: Query): void;
@@ -143,7 +143,7 @@ execute(query: Query): void;
 
 Execute DDL statements, for example, `create table`, `drop index`, and so forth. Multiple statements may be included in the same query. The query must not include interpolation.
 
-#### `Database.run()`
+##### `Database.run()`
 
 ```typescript
 run(query: Query): sqlite.StatementResultingChanges;
@@ -151,7 +151,7 @@ run(query: Query): sqlite.StatementResultingChanges;
 
 Run a DML statement, for example, `insert`, `update`, `delete`, and so forth.
 
-#### `Database.get()`
+##### `Database.get()`
 
 ```typescript
 get<Type>(query: Query): Type | undefined;
@@ -163,7 +163,7 @@ Run a `select` statement that returns a single result.
 
 > **Note:** The `Type` parameter is [an assertion](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions). If you’d like to ensure that the values returned from the database are of a certain type, you must implement a runtime check instead.
 
-#### `Database.all()`
+##### `Database.all()`
 
 ```typescript
 all<Type>(query: Query): Type[];
@@ -175,7 +175,7 @@ Run a `select` statement that returns multiple results as an Array.
 
 > **Note:** If the results are big and you don’t want to load them all at once, then use `iterate()` instead.
 
-#### `Database.iterate()`
+##### `Database.iterate()`
 
 ```typescript
 iterate<Type>(query: Query): NodeJS.Iterator<Type>;
@@ -185,7 +185,7 @@ Run a `select` statement that returns multiple results as an iterator.
 
 > **Note:** If the results are small and you may load them all at once, then use `all()` instead.
 
-#### `Database.transaction()`
+##### `Database.transaction()`
 
 ```typescript
 transaction<Type>(function_: () => Type): Type;
@@ -193,7 +193,7 @@ transaction<Type>(function_: () => Type): Type;
 
 Execute a function in a transaction. The transaction is `immediate` to avoid `SQLITE_BUSY` errors. See <https://kerkour.com/sqlite-for-servers>.
 
-#### `Database.transactionAsync()`
+##### `Database.transactionAsync()`
 
 ```typescript
 async transactionAsync<Type>(function_: () => Promise<Type>): Promise<Type>;
@@ -201,7 +201,7 @@ async transactionAsync<Type>(function_: () => Promise<Type>): Promise<Type>;
 
 Execute an asynchronous function in a transaction. The transaction is `exclusive` to avoid issues with multiple asynchronous functions interleaving their transactions. This function is reserved for special cases, for example, migrations.
 
-#### `Database.backgroundJob()`
+##### `Database.backgroundJob()`
 
 ```typescript
 backgroundJob({
@@ -245,7 +245,7 @@ This method adds a background job to the queue, and `backgroundJobWorker()` defi
 - https://github.com/litements/litequeue
 - https://github.com/diamondio/better-queue-sqlite
 
-#### `Database.backgroundJobWorker()`
+##### `Database.backgroundJobWorker()`
 
 ```typescript
 backgroundJobWorker<Type>(
@@ -271,7 +271,7 @@ backgroundJobWorker<Type>(
 
 This defined a background job worker. See `backgroundJob()`.
 
-#### `Database.scheduledBackgroundJobWorker()`
+##### `Database.scheduledBackgroundJobWorker()`
 
 ```typescript
 scheduledBackgroundJobWorker(
@@ -293,7 +293,7 @@ scheduledBackgroundJobWorker(
 
 Schedule background jobs with a certain periodicity, similar to `cron`. The `schedule` uses the syntax of [`cron-parser`](https://npm.im/cron-parser).
 
-#### `Database.cache()`
+##### `Database.cache()`
 
 ```typescript
 cache(key: string, valueGenerator: () => string): string;
@@ -324,7 +324,7 @@ You may want to have the cache in the same database as the application, because 
 
 We don’t use a transaction between consulting the cache and updating the cache so that things are as fast as possible: a transaction would lock writes to the database for longer—not to mention that `valueGenerator()` may be asynchronous in `cacheAsync()`, and it runs between these two steps. As a consequence, in case of a race condition, the `key` may appear multiple times in the cache. But that isn’t an issue, because the `key` isn’t `unique` in the schema, so no uniqueness constraint violation happens, and if the cache is being used correctly and `valueGenerator()` returns the same value every time, then both `key`s will have the same `value`, and one of them will not be used and naturally fall out of the cache at some point.
 
-#### `Database.cacheAsync()`
+##### `Database.cacheAsync()`
 
 ```typescript
 async cacheAsync(
@@ -335,7 +335,7 @@ async cacheAsync(
 
 An asynchronous version of `cache()` for when the `valueGenerator()` is asynchronous.
 
-### `Query`
+#### `Query`
 
 ```typescript
 export type Query = {
@@ -346,7 +346,7 @@ export type Query = {
 
 A database query. This is what’s generated by the `` sql`___` `` tagged template.
 
-### `sql()`
+#### `sql()`
 
 ```typescript
 export default function sql(

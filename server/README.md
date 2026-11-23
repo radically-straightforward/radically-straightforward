@@ -1,8 +1,8 @@
-# Radically Straightforward · Server
+## Radically Straightforward · Server
 
 **🦾 HTTP server in Node.js**
 
-## Introduction
+### Introduction
 
 `@radically-straightforward/server` is a layer on top of Node.js’s [HTTP server](https://nodejs.org/api/http.html). The `server()` function is similar to [`http.createServer()`](https://nodejs.org/api/http.html#httpcreateserveroptions-requestlistener), and we follow Node.js’s way of doing things as much as possible. You should familiarize yourself with how to create a server with Node.js to appreciate what `@radically-straightforward/server` provides—the rest of this documentation assumes that you have read [Node.js’s documentation](https://nodejs.org/api/http.html).
 
@@ -24,13 +24,13 @@ Here’s an overview of `@radically-straightforward/server` provides on top of N
 
 - **[Convenient Defaults](#convenient-defaults):** Logging of requests and responses, graceful termination, and so forth.
 
-## Installation
+### Installation
 
 ```console
 $ npm install @radically-straightforward/server
 ```
 
-## Example
+### Example
 
 ```typescript
 import server from "@radically-straightforward/server";
@@ -85,9 +85,9 @@ application.push({
 
 Visit <http://localhost:18000>.
 
-## Features
+### Features
 
-### Router
+#### Router
 
 Node.js’s `http.createServer()` expects one `requestListener`—a function which is capable of handling every kind of request that your server may ever receive. But typically it makes more sense to organize an application into multiple functions, which may even live in different files. For example, one function for the home page, another for the settings page, and so forth. And these functions should run only if the HTTP request satisfies some conditions, for example, the function for the settings page should run only if the HTTP method is `GET` and the pathname is `/settings`.
 
@@ -110,7 +110,7 @@ See the [`Route` type](#route) for more details.
 >
 > Also, `@radically-straightforward/server`’s routes support asynchronous functions, which is unsupported in Express version 4 (it’s supported in the 5 beta version).
 
-### Request Parsing
+#### Request Parsing
 
 The Node.js `http` module only parses the request up to the point of distinguishing the headers from the body and separating the headers from one another. This is by design, to keep things flexible.
 
@@ -124,7 +124,7 @@ See the [`Request` type](#request) for more details.
 >
 > `@radically-straightforward/server` is more batteries-included in this area, and it doesn’t require any configuration (consider, for example, [Express’s `app.use(express.urlencoded({ extended: true }))`](https://expressjs.com/en/4x/api.html#express.urlencoded)).
 
-### Response Helpers
+#### Response Helpers
 
 Send cookies and redirects with secure options by default.
 
@@ -134,7 +134,7 @@ See the [`Response` type](#response) for more details.
 >
 > `@radically-straightforward/server` offers fewer settings and less **sugar**, for example, instead of [Express’s `response.json(___)`](https://expressjs.com/en/4x/api.html#res.json), you should use `response.setHeader("Content-Type", "application/json; charset=utf-8").send(JSON.stringify(___))`.
 
-### Live Connection
+#### Live Connection
 
 Live Connections are a simple but powerful solution to many typical problems in web applications, for example:
 
@@ -241,7 +241,7 @@ $ curl --request POST --header "CSRF-Protection: true" --data "pathname=^/conver
 >
 > A Live Connection is reminiscent of [Server-Sent Events (SSE)](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events). Unfortunately SSEs are limited in features, for example, they don’t allow for sending custom headers (we need a `Live-Connection` header to communicate back to the server the `request.id` of the request for the original page, which avoids an immediate update upon establishing every connection). What’s more, SSEs don’t appear to receive much attention from browser implementors and are unlikely to receive new features.
 
-### Health Check
+#### Health Check
 
 An endpoint at `/_health` to test whether the application is online. It may be used by [`@radically-straightforward/monitor`](https://github.com/radically-straightforward/radically-straightforward/tree/main/monitor), by [Caddy’s active health checks](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy#active-health-checks), and so forth.
 
@@ -249,7 +249,7 @@ An endpoint at `/_health` to test whether the application is online. It may be u
 >
 > Typically you either have to add a third-party library specifically to handle health checks, or you have to implement them yourself. In fairness, a health check is straightforward to implement, but it’s nice to have the server library take care of that for you, and it’s nice to have a predictable endpoint for the health check.
 
-### Image/Video/Audio Proxy
+#### Image/Video/Audio Proxy
 
 An endpoint at `/_proxy?destination=<URL>` (for example, `/_proxy?destination=https%3A%2F%2Finteractive-examples.mdn.mozilla.net%2Fmedia%2Fcc0-images%2Fgrapefruit-slice-332-332.jpg`) which proxies images, videos, and audios from other origins.
 
@@ -261,7 +261,7 @@ This is useful for content generated by users that includes images/videos/audios
 >
 > Note that the implementation in `@radically-straightforward/server` is very simple: it doesn’t resize images, reencode videos, and so forth; it doesn’t cache images/videos/audios to potentially speed things up and to prevent content from disappearing as third-party websites change; and so forth.
 
-### CSRF Protection
+#### CSRF Protection
 
 `@radically-straightforward/server` implements the simplest yet effective protection against CSRF: [Requiring a custom request header for non-`GET` requests](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#employing-custom-request-headers-for-ajaxapi).
 
@@ -273,7 +273,7 @@ In your application:
 
 - If there are routes that really should not have CSRF protection, use [`server()`’s `csrfProtectionExceptionPathname` option](#server).
 
-### Convenient Defaults
+#### Convenient Defaults
 
 - **Logging**: In the style of [`@radically-straightforward/utilities`’s `log()`](https://github.com/radically-straightforward/radically-straightforward/tree/main/utilities#log).
 
@@ -297,7 +297,7 @@ In your application:
   | Headers timeout | [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) | [Node.js](https://nodejs.org/api/http.html#httpcreateserveroptions-requestlistener) (`headersTimeout`)                          |
   | Body timeout    | [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) | [Node.js](https://nodejs.org/api/http.html#httpcreateserveroptions-requestlistener) (`requestTimeout`)                          |
 
-## Usage
+### Usage
 
 ```typescript
 import server from "@radically-straightforward/server";
@@ -306,7 +306,7 @@ import * as serverTypes from "@radically-straightforward/server";
 
 <!-- DOCUMENTATION START: ./source/index.mts -->
 
-### `Server`
+#### `Server`
 
 ```typescript
 export type Server = ReturnType<typeof server>;
@@ -314,7 +314,7 @@ export type Server = ReturnType<typeof server>;
 
 A `Server` is an auxiliary type for convenience.
 
-### `Route`
+#### `Route`
 
 ```typescript
 export type Route = {
@@ -341,7 +341,7 @@ A `Route` is a combination of some conditions that the request must satisfy for 
 
 - **`handler`:** The function that produces the response. It’s similar to a function that you’d provide to [`http.createServer()`](https://nodejs.org/api/http.html#httpcreateserveroptions-requestlistener) as a `requestListener`, with two differences: 1. The `handler` is called only if the request satisfies the conditions above; and 2. The `request` and `response` parameters are extended with extra functionality (see `Request` and `Response`). The `handler` may be synchronous or asynchronous.
 
-### `Request`
+#### `Request`
 
 ```typescript
 export type Request<Pathname, Search, Cookies, Body, State> =
@@ -392,7 +392,7 @@ An extension of [Node.js’s `http.IncomingMessage`](https://nodejs.org/api/http
 
 - **`liveConnection`:** Whether the Request is a Live Connection.
 
-### `RequestBodyFile`
+#### `RequestBodyFile`
 
 ```typescript
 export type RequestBodyFile = busboy.FileInfo & {
@@ -403,7 +403,7 @@ export type RequestBodyFile = busboy.FileInfo & {
 
 A type that may appear under elements of `request.body` which includes information about the file that was uploaded and the `path` in a temporary directory where you may find the file. The files are deleted after the response is sent—if you wish to keep them you must move them to a permanent location.
 
-### `Response`
+#### `Response`
 
 ```typescript
 export type Response = http.ServerResponse & {
@@ -441,7 +441,7 @@ An extension of [Node.js’s `http.ServerResponse`](https://nodejs.org/api/http.
 
 - **`ended`:** Whether the response has been produced and no further Routes need to be considered. This flag is set by `send()` and `redirect()`, and it may be set manually if, for example, you respond with `stream.pipeline(___, response)`.
 
-### `server()`
+#### `server()`
 
 ```typescript
 export default function server({
@@ -461,9 +461,9 @@ An extension of [Node.js’s `http.createServer()`](https://nodejs.org/api/http.
 
 <!-- DOCUMENTATION END: ./source/index.mts -->
 
-## Related Work
+### Related Work
 
-### Server Libraries
+#### Server Libraries
 
 - <https://expressjs.com/>
 - <https://fastify.dev/>
@@ -480,7 +480,7 @@ In a nutshell, `@radically-straightforward/server` does **less and more** than o
 
 Also, `@radically-straightforward/server` follows a more didactic approach. It avoids Embedded Domain-Specific Languages (eDSL) (for example, Express’s `.get("/")`), in favor of a more explicit and flexible approach.
 
-### Live Connection
+#### Live Connection
 
 - <https://hotwired.dev/>
 - <https://github.com/phoenixframework/phoenix_live_view>
@@ -489,7 +489,7 @@ Live Connections were inspired by the projects above, but it’s conceptually si
 
 We expect that Live Connections are interoperable in the sense that other libraries and frameworks, even those implemented in other programming languages, may implement a similar idea.
 
-### Server-Sent Events
+#### Server-Sent Events
 
 - <https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events>
 
@@ -503,7 +503,7 @@ The way Live Connections work is very similar (and inspired) by the stock browse
 
 - We have observed some edge cases in which the Server-Sent Events connection was closed and not retried, while Live Connections retries are more reliable.
 
-### Image/Video/Audio Proxy
+#### Image/Video/Audio Proxy
 
 - <https://github.com/atmos/camo>
 - <https://github.com/imgproxy/imgproxy>

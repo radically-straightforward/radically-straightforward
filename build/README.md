@@ -1,14 +1,14 @@
-# Radically Straightforward · Build
+## Radically Straightforward · Build
 
 **🏗️ Build static assets**
 
-## Installation
+### Installation
 
 ```console
 $ npm install --save-dev @radically-straightforward/build
 ```
 
-## Usage
+### Usage
 
 Author HTML, CSS, and browser JavaScript using [tagged templates](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates) with [`@radically-straightforward/html`](https://github.com/radically-straightforward/radically-straightforward/tree/main/html), [`@radically-straightforward/css`](https://github.com/radically-straightforward/radically-straightforward/tree/main/css), and [`@radically-straightforward/javascript`](https://github.com/radically-straightforward/radically-straightforward/tree/main/javascript), for example:
 
@@ -108,7 +108,7 @@ $ npx build
 
 - Copies the files specified with `--copy-with-hash` and `--copy-without-hash`.
 
-### Interpolation
+#### Interpolation
 
 In CSS, interpolation is resolved at build time, which means that expressions must be self-contained and not refer to variables in scope.
 
@@ -200,8 +200,8 @@ javascript`
 `;
 ```
 
-## Related Work
+### Related Work
 
-### [vanilla-extract](https://vanilla-extract.style/), [Linaria](https://linaria.dev/), [CSJS](https://www.npmjs.com/package/csjs) with [csjs-extractify](https://www.npmjs.com/package/csjs-extractify), [Radium](https://www.npmjs.com/package/radium), [CSS-Zero](https://www.npmjs.com/package/css-zero), [csstag](https://www.npmjs.com/package/csstag), [ZACS](https://www.npmjs.com/package/@nozbe/zacs) and so forth
+#### [vanilla-extract](https://vanilla-extract.style/), [Linaria](https://linaria.dev/), [CSJS](https://www.npmjs.com/package/csjs) with [csjs-extractify](https://www.npmjs.com/package/csjs-extractify), [Radium](https://www.npmjs.com/package/radium), [CSS-Zero](https://www.npmjs.com/package/css-zero), [csstag](https://www.npmjs.com/package/csstag), [ZACS](https://www.npmjs.com/package/@nozbe/zacs) and so forth
 
 These libraries only cover CSS, not browser JavaScript, some of them are tied to other libraries, for example, React, and some of them aren’t maintained anymore.

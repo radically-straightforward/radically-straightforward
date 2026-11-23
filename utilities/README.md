@@ -1,14 +1,14 @@
-# Radically Straightforward · Utilities
+## Radically Straightforward · Utilities
 
 **🛠️ Utilities for Node.js and the browser**
 
-## Installation
+### Installation
 
 ```console
 $ npm install @radically-straightforward/utilities
 ```
 
-## Usage
+### Usage
 
 ```typescript
 import * as utilities from "@radically-straightforward/utilities";
@@ -16,7 +16,7 @@ import * as utilities from "@radically-straightforward/utilities";
 
 <!-- DOCUMENTATION START: ./source/index.mts -->
 
-### `sleep()`
+#### `sleep()`
 
 ```typescript
 export function sleep(duration: number): Promise<void>;
@@ -24,7 +24,7 @@ export function sleep(duration: number): Promise<void>;
 
 A promisified version of `setTimeout()`. Bare-bones: It doesn’t even offer a way to `clearTimeout()`. Useful in JavaScript that may run in the browser—if you’re only targeting Node.js then you’re better served by [`timersPromises.setTimeout()`](https://nodejs.org/api/timers.html#timerspromisessettimeoutdelay-value-options).
 
-### `PromiseWithResolvers()`
+#### `PromiseWithResolvers()`
 
 ```typescript
 export function PromiseWithResolvers<Type>(): {
@@ -36,7 +36,7 @@ export function PromiseWithResolvers<Type>(): {
 
 A polyfill for [`Promise.withResolvers()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/withResolvers) to be used until browser support gets better.
 
-### `randomString()`
+#### `randomString()`
 
 ```typescript
 export function randomString(): string;
@@ -44,7 +44,7 @@ export function randomString(): string;
 
 A fast random string generator. The generated strings vary in length, but are generally around 10 characters. The generated strings include the characters `[a-z0-9]`. The generated strings are **not** cryptographically secure—if you need that, then use [`crypto-random-string`](https://www.npmjs.com/package/crypto-random-string).
 
-### `log()`
+#### `log()`
 
 ```typescript
 export function log(...messageParts: string[]): void;
@@ -52,7 +52,7 @@ export function log(...messageParts: string[]): void;
 
 Tab-separated logging.
 
-### `JSONLinesTransformStream`
+#### `JSONLinesTransformStream`
 
 ```typescript
 export class JSONLinesTransformStream extends TransformStream;
@@ -75,7 +75,7 @@ const reader = new Blob([
 (await reader.read()).value; // => undefined
 ```
 
-### `capitalize()`
+#### `capitalize()`
 
 ```typescript
 export function capitalize(string: string): string;
@@ -83,7 +83,7 @@ export function capitalize(string: string): string;
 
 Capitalizes the first letter of a string. It’s different from [Lodash’s `capitalize()`](https://lodash.com/docs/4.17.15#capitalize) in that it doesn’t lowercase the rest of the string.
 
-### `dedent()`
+#### `dedent()`
 
 ```typescript
 export function dedent(
@@ -123,7 +123,7 @@ utilities.dedent`
 // => "Here is an\n\nexample of\n an interpolated string including a newline and indentation\n\nfollowed by some more text."
 ```
 
-### `formatDateTime()`
+#### `formatDateTime()`
 
 ```typescript
 export function formatDateTime(zonedDateTime: Temporal.ZonedDateTime): string;
@@ -131,7 +131,7 @@ export function formatDateTime(zonedDateTime: Temporal.ZonedDateTime): string;
 
 Formats a `Temporal.ZonedDateTime` in the format `2026-10-22 15:25`.
 
-### `formatDate()`
+#### `formatDate()`
 
 ```typescript
 export function formatDate(zonedDateTime: Temporal.ZonedDateTime): string;
@@ -139,7 +139,7 @@ export function formatDate(zonedDateTime: Temporal.ZonedDateTime): string;
 
 Formats a `Temporal.ZonedDateTime` in the format `2026-10-22`.
 
-### `formatTime()`
+#### `formatTime()`
 
 ```typescript
 export function formatTime(zonedDateTime: Temporal.ZonedDateTime): string;
@@ -147,7 +147,7 @@ export function formatTime(zonedDateTime: Temporal.ZonedDateTime): string;
 
 Formats a `Temporal.ZonedDateTime` in the format `15:25`.
 
-### `zonedDateTimeToRelativeTimeFormat()`
+#### `zonedDateTimeToRelativeTimeFormat()`
 
 ```typescript
 export function zonedDateTimeToRelativeTimeFormat(
@@ -164,7 +164,7 @@ Returns a relative datetime, for example, `just now` (less than 5 minutes), `5 m
 
 - **`preposition`:** Whether to return `2026-10-22` or `on 2026-10-22`.
 
-### `tokenize()`
+#### `tokenize()`
 
 ```typescript
 export function tokenize(
@@ -232,7 +232,7 @@ console.log(
 // ]
 ```
 
-### `normalizeToken()`
+#### `normalizeToken()`
 
 ```typescript
 export function normalizeToken(token: string): string;
@@ -244,7 +244,7 @@ Normalize a token for `tokenize()`. It removes accents, for example, turning `ú
 
 - https://stackoverflow.com/a/37511463
 
-### `highlight()`
+#### `highlight()`
 
 ```typescript
 export function highlight(
@@ -294,7 +294,7 @@ console.log(
 // => `For my <span class="highlight">peanuts</span> allergy <span class="highlight">peanut</span> butter is sometimes used.`
 ```
 
-### `snippet()`
+#### `snippet()`
 
 ```typescript
 export function snippet(
@@ -360,7 +360,7 @@ console.log(
 // => `… work in restaurants? For my <span class="highlight">peanuts</span> allergy <span class="highlight">peanut</span> butter is sometimes …`
 ```
 
-### `reciprocalRankFusion()`
+#### `reciprocalRankFusion()`
 
 ```typescript
 export function reciprocalRankFusion(...arrays: any[][]): any[];
@@ -368,7 +368,7 @@ export function reciprocalRankFusion(...arrays: any[][]): any[];
 
 Merge multiple ranked lists into a single ranked list using [Reciprocal Rank Fusion](https://dl.acm.org/doi/10.1145/1571941.1572114). The `arrays` are expected to be sorted in descending order of relevance, for example, the first element is the most relevant and the last element is the least relevant.
 
-### `emailRegExp`
+#### `emailRegExp`
 
 ```typescript
 export const emailRegExp: RegExp;
@@ -376,7 +376,7 @@ export const emailRegExp: RegExp;
 
 A regular expression that matches valid email addresses. This regular expression is more restrictive than the RFC—it doesn’t match some email addresses that technically are valid, for example, `example@localhost`. But it strikes a good tradeoff for practical purposes, for example, signing up in a web application.
 
-### `Intern`
+#### `Intern`
 
 ```typescript
 export type Intern<Type> = Readonly<
@@ -388,7 +388,7 @@ export type Intern<Type> = Readonly<
 
 Utility type for `intern()`.
 
-### `InternInnerValue`
+#### `InternInnerValue`
 
 ```typescript
 export type InternInnerValue =
@@ -404,7 +404,7 @@ export type InternInnerValue =
 
 Utility type for `intern()`.
 
-### `intern()`
+#### `intern()`
 
 ```typescript
 export function intern<
@@ -517,7 +517,7 @@ Similar to `collections-deep-equal` but either incomplete, or lacking type defin
 - <https://twitter.com/swannodette/status/1067962983924539392>
 - <https://gist.github.com/modernserf/c000e62d40f678cf395e3f360b9b0e43>
 
-### `setInterval()`
+#### `setInterval()`
 
 ```typescript
 export function setInterval(
@@ -580,7 +580,7 @@ JavaScript’s `setInterval()` and `utilities.setInterval()` are different in th
 
 4. We introduce a random variance of 10% on top of the given `duration` to avoid the `function_`s from different processes of the same kind from starting at the same time and overloading the machine.
 
-### `timeout()`
+#### `timeout()`
 
 ```typescript
 export async function timeout<Type>(
@@ -591,7 +591,7 @@ export async function timeout<Type>(
 
 Run the given `function_` up to the timeout. If the timeout is reached, the returned promise rejects, but there is no way to guarantee that the `function_` execution will stop.
 
-### `throttle()`
+#### `throttle()`
 
 ```typescript
 export function throttle(

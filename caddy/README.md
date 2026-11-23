@@ -1,8 +1,8 @@
-# Radically Straightforward · Caddy
+## Radically Straightforward · Caddy
 
 **☁️ Install [Caddy](https://caddyserver.com/) as an npm package**
 
-## Installation
+### Installation
 
 ```console
 $ npm install @radically-straightforward/caddy
@@ -24,7 +24,7 @@ $ npm install @radically-straightforward/caddy
 > }
 > ```
 
-## Usage
+### Usage
 
 ```console
 $ npx caddy
@@ -55,7 +55,7 @@ caddyServer.stdin.end(caddy.application());
 
 <!-- DOCUMENTATION START: ./source/index.mts -->
 
-### `start()`
+#### `start()`
 
 ```typescript
 export function start({
@@ -68,7 +68,7 @@ export function start({
 
 Start a Caddy process with `application()` configuration. If the process crashes, a new one is spawned.
 
-### `staticFiles`
+#### `staticFiles`
 
 ```typescript
 export const staticFiles: {
@@ -78,7 +78,7 @@ export const staticFiles: {
 
 A mapping from static file names to their hashed names, as produced by [`@radically-straightforward/build`](https://github.com/radically-straightforward/radically-straightforward/tree/main/build) and found in `./build/static.json`.
 
-### `application()`
+#### `application()`
 
 ```typescript
 export function application({
@@ -165,7 +165,7 @@ A Caddyfile template for an application.
 - <https://owasp.org/www-project-secure-headers/>
 - <https://helmetjs.github.io/>
 
-### `Caddyfile`
+#### `Caddyfile`
 
 ```typescript
 export type Caddyfile = string;
@@ -173,7 +173,7 @@ export type Caddyfile = string;
 
 A type alias to make your type annotations more specific.
 
-### `caddyfile()`
+#### `caddyfile()`
 
 ```typescript
 export default function caddyfile(
@@ -184,7 +184,7 @@ export default function caddyfile(
 
 A [tagged template](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates) for [Caddyfile](https://caddyserver.com/docs/quick-starts/caddyfile).
 
-### `dataDirectory()`
+#### `dataDirectory()`
 
 ```typescript
 export function dataDirectory(): string;
@@ -194,9 +194,9 @@ A best-effort to get the path to the [data directory in which Caddy stores TLS c
 
 <!-- DOCUMENTATION END: ./source/index.mts -->
 
-## Related Work
+### Related Work
 
-### [`caddy-npm`](https://www.npmjs.com/package/caddy-npm)
+#### [`caddy-npm`](https://www.npmjs.com/package/caddy-npm)
 
 Only supports specific versions of Caddy and requires an update to the package itself when a new version of Caddy is released. At the time of this writing (2023-11-14) the latest supported version is Caddy 2.1.1 from 2020-06-20 (more than three years old).
 
