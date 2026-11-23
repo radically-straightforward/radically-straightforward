@@ -3,6 +3,8 @@
   "version": "0.0.1",
   "description": "A collection of packages for developing web applications with Node.js.",
   "keywords": [
+    "radically straightforward",
+    "web development",
     "build",
     "esbuild",
     "tagged template",
