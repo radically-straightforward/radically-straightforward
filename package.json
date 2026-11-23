@@ -9,7 +9,10 @@
     "template literal",
     "caddy",
     "reverse proxy",
-    "file server"
+    "file server",
+    "node",
+    "utilities",
+    "cryptography"
   ],
   "homepage": "https://github.com/radically-straightforward/radically-straightforward",
   "repository": "https://github.com/radically-straightforward/radically-straightforward",
@@ -29,6 +32,8 @@
     "radically-straightforward--build": "./build/build.mjs",
     "caddy": "caddy"
   },
+  "exports": "./build/index.mjs",
+  "types": "./build/index.d.mts",
   "scripts": {
     "postinstall": "node ./scripts.mjs postinstall",
     "preuninstall": "node ./scripts.mjs preuninstall",
