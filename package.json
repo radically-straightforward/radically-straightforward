@@ -31,7 +31,7 @@
       "types": "./build/*.d.mts",
       "default": "./build/*.mjs"
     },
-    "./static/index.css": "./static/index.css"
+    "./static/*": "./static/*.{mjs,css}"
   },
   "types": "./build/index.d.mts",
   "scripts": {
