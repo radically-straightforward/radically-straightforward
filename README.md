@@ -10,7 +10,7 @@ Radically Straightforward addresses gaps in ergonomics in Node.js. From allowing
 $ npm install radically-straightforward
 ```
 
-## Setup
+## Development
 
 Setup your development machine to work on a project that uses Radically Straightforward.
 
@@ -79,7 +79,7 @@ Setup your development machine to work on a project that uses Radically Straight
 
 ## Deployment
 
-How to install a project that uses Radically Straightforward on your server.
+Install a project that uses Radically Straightforward on your server.
 
 > **If you get stuck, please [open an issue](<https://github.com/radically-straightforward/radically-straightforward/issues/new?title=Issue%20in%20Deployment&body=**What%20did%20you%20try%20to%20do?**%0A%0A**What%20did%20you%20expect%20to%20happen?**%0A%0A**What%20really%20happened?**%0A%0A**What%20error%20messages%20(if%20any)%20did%20you%20run%20into?**%0A%0A**Please%20provide%20as%20much%20relevant%20context%20as%20possible%20(operating%20system,%20browser,%20and%20so%20forth):**>).**
 
