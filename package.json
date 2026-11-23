@@ -24,6 +24,7 @@
     "radically-straightforward--build": "./build/build.mjs",
     "radically-straightforward--documentation": "./build/documentation.mjs",
     "radically-straightforward--examples": "./build/examples--binary.mjs",
+    "radically-straightforward--package": "./build/package.mjs",
     "caddy": "caddy"
   },
   "exports": {
