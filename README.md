@@ -2,7 +2,7 @@
 
 **🛠️ Utilities for developing web applications with Node.js**
 
-Radically Straightforward addresses many gaps in ergonomics in Node.js. From allowing you to use tagged templates for SQLite, HTML, CSS, and browser JavaScript, to how you package the application for distribution, and much more.
+Radically Straightforward addresses gaps in ergonomics in Node.js. From allowing you to use tagged templates for SQLite, HTML, CSS, and browser JavaScript, to how you package the application for distribution, and much more.
 
 ## Installation
 
