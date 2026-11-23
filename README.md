@@ -121,7 +121,7 @@ $ rsync -az --delete --progress root@EXAMPLE-APPLICATION.com:EXAMPLE-APPLICATION
 
 > **Always backup before an upgrade.**
 
-> **Note:** For major updates there are breaking changing requiring extra steps which are documented in the changelog.
+> **Note:** For major updates there are breaking changes that require extra steps which are documented in the changelog.
 
 Download a new version of the application, replace it in the installation directory, and restart it:
 
