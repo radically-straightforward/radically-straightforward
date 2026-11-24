@@ -1,5 +1,8 @@
 {
+  "include": ["source/**/*"],
   "compilerOptions": {
+    "rootDir": "./source/",
+    "outDir": "./build/",
     "types": ["node"],
     "lib": ["esnext"],
     "isolatedModules": true,

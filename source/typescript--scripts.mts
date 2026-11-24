@@ -11,7 +11,7 @@ if (process.argv[2] === "postinstall") {
     await fs.writeFile(
       tsconfig,
       `{
-  "extends": "@radically-straightforward/typescript",
+  "extends": "radically-straightforward",
   "include": ["source/**/*"],
   "compilerOptions": {
     "rootDir": "./source/",
