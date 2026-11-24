@@ -7,9 +7,10 @@ import util from "node:util";
 test(async () => {
   assert(
     (
-      await util.promisify(childProcess.execFile)("./node_modules/.bin/caddy", [
-        "version",
-      ])
+      await util.promisify(childProcess.execFile)(
+        path.join(import.meta.dirname, "../node_modules/.bin/caddy"),
+        ["version"],
+      )
     ).stdout.startsWith("v"),
   );
   await util.promisify(childProcess.execFile)("node", [
@@ -17,9 +18,10 @@ test(async () => {
     "uninstall",
   ]);
   await assert.rejects(async () => {
-    await util.promisify(childProcess.execFile)("./node_modules/.bin/caddy", [
-      "version",
-    ]);
+    await util.promisify(childProcess.execFile)(
+      path.join(import.meta.dirname, "../node_modules/.bin/caddy"),
+      ["version"],
+    );
   });
   await util.promisify(childProcess.execFile)("node", [
     path.join(import.meta.dirname, "caddy--install.mts"),
@@ -27,9 +29,10 @@ test(async () => {
   ]);
   assert(
     (
-      await util.promisify(childProcess.execFile)("./node_modules/.bin/caddy", [
-        "version",
-      ])
+      await util.promisify(childProcess.execFile)(
+        path.join(import.meta.dirname, "../node_modules/.bin/caddy"),
+        ["version"],
+      )
     ).stdout.startsWith("v"),
   );
 });
