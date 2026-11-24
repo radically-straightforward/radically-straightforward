@@ -8,7 +8,7 @@ const installationDirectory = import.meta.dirname.split(
   `${path.sep}node_modules${path.sep}`,
 )[0];
 
-if (process.argv[2] === "postinstall") {
+if (process.argv[2] === "install") {
   let version;
   try {
     version = JSON.parse(
@@ -40,14 +40,19 @@ if (process.argv[2] === "postinstall") {
     (
       await fetch(
         `https://github.com/caddyserver/caddy/releases/download/v${version}/caddy_${version}_${
-          { win32: "windows", darwin: "mac", linux: "linux" }[process.platform]
-        }_${{ x64: "amd64", arm64: "arm64", arm: "arm" }[process.arch]}${
+          ({ win32: "windows", darwin: "mac", linux: "linux" } as any)[
+            process.platform
+          ]
+        }_${({ x64: "amd64", arm64: "arm64", arm: "arm" } as any)[process.arch]}${
           process.arch === "arm"
-            ? `v${process.config.variables.arm_version}`
+            ? `v${(process.config.variables as any).arm_version}`
             : ""
         }.${process.platform === "win32" ? "zip" : "tar.gz"}`,
       )
-    ).body,
+    ).body ??
+      (() => {
+        throw new Error();
+      })(),
   );
   await util.promisify(childProcess.execFile)(
     "tar",
@@ -68,7 +73,7 @@ if (process.argv[2] === "postinstall") {
     ),
   );
   await fs.rm(downloadDirectory, { recursive: true, force: true });
-} else if (process.argv[2] === "preuninstall")
+} else if (process.argv[2] === "uninstall")
   await fs.rm(
     path.join(
       installationDirectory,
