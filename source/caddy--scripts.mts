@@ -8,7 +8,7 @@ const installationDirectory = import.meta.dirname.split(
   `${path.sep}node_modules${path.sep}`,
 )[0];
 
-if (process.argv[2] === "install") {
+if (process.argv[2] === "postinstall") {
   let version;
   try {
     version = JSON.parse(
@@ -73,7 +73,7 @@ if (process.argv[2] === "install") {
     ),
   );
   await fs.rm(downloadDirectory, { recursive: true, force: true });
-} else if (process.argv[2] === "uninstall")
+} else if (process.argv[2] === "preuninstall")
   await fs.rm(
     path.join(
       installationDirectory,
