@@ -2,13 +2,33 @@
 
 **🛠️ A cohesive toolkit for building web applications**
 
-Radically Straightforward addresses gaps in ergonomics in Node.js. From allowing you to use tagged templates for SQLite, HTML, CSS, and browser JavaScript, to how you package the application for distribution, and much more.
-
 ## Installation
 
 ```console
 $ npm install radically-straightforward
 ```
+
+## Overview
+
+Radically Straightforward is a collection of tools that support many parts of web development, from querying the database, to updating pages in real-time, to packaging the application for distribution, and everything in between.
+
+The guiding principle that brings Radically Straightforward together is that things should be as straightforward to understand as possible. Not always **easy**, not always **simple**, but **straightforward**.
+
+Radically Straightforward was born from tools that I developed for [Courselore](https://courselore.org/), a communication platform for instructors and students in university courses.
+
+I wanted undergraduate students to be able to understand the codebase and contribute to it as fast as possible. I’m happy to report that I realized this vision with Radically Straightforward—the feedback from students has been overwhelmingly positive.
+
+At the same time, Courselore is a real-world application, going way beyond a toy project for pedagogical purposes.
+
+For many aspects of web development I could find tools that would strike a great balance between being straightforward to understand and ready for real-world use. In those cases, what Radically Straightforward brings to the table is curating these tools and making them work great together.
+
+But for some aspects of web development I could **not** find tools that were straightforward to use. Not really. So I took the **radical** approach of building them.
+
+Radically Straightforward has been refined for over 5 years, and it has reached a point in which it’s mature.
+
+I have used it to develop [web applications](https://github.com/leafac/kill-the-newsletter/), [desktop applications built on web technologies](https://github.com/leafac/le-draw), and [static web pages](https://github.com/leafac/le-strument).
+
+It’s an excellent fit for solo developers and small teams. Coding agents work great with it as well, because Radically Straightforward sticks to the basics of HTML, CSS, and JavaScript as much as possible.
 
 ## Development
 
