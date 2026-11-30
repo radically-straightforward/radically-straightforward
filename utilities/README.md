@@ -1,6 +1,6 @@
 ## Radically Straightforward · Utilities
 
-**🛠️ Utilities for Node.js and the browser**
+**🔧 Utilities for Node.js and the browser**
 
 ### Installation
 
