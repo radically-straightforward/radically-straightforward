@@ -1,6 +1,6 @@
 # Radically Straightforward
 
-**🛠️ A cohesive toolkit for building web applications**
+**🧰 The Radically Straightforward framework for web development**
 
 ## Installation
 
