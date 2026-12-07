@@ -21,9 +21,8 @@
     "access": "public"
   },
   "bin": {
-    "radically-straightforward--build": "./build/build.mjs",
     "radically-straightforward--documentation": "./build/documentation.mjs",
-    "radically-straightforward--examples": "./build/examples--binary.mjs",
+    "radically-straightforward--build": "./build/build.mjs",
     "radically-straightforward--package": "./build/package.mjs",
     "caddy": "caddy"
   },
@@ -34,12 +33,11 @@
     },
     "./static/*": "./static/*.{mjs,css}"
   },
-  "types": "./build/index.d.mts",
   "scripts": {
     "postinstall": "node ./source/caddy--scripts.mts postinstall && node ./source/typescript--scripts.mts postinstall",
     "preuninstall": "node ./source/caddy--scripts.mts preuninstall",
-    "prepare": "tsc && documentation && node ./static/javascript.css.mjs",
-    "test": "npm run prepare && node --test ./scripts.test.mjs \"./build/**/*.test.mjs\" && prettier --check ./README.md ./CHANGELOG.md ./package.json ./scripts.mjs ./scripts.test.mjs ./tsconfig.json ./source/ ./static/"
+    "prepare": "tsc && ./build/documentation.mjs && node ./static/javascript.css.mjs",
+    "test": "npm run prepare && node --test \"./build/**/*.test.mjs\" && prettier --check ./README.md ./CHANGELOG.md ./package.json ./tsconfig.json ./source/ ./static/"
   },
   "dependencies": {
     "@babel/core": "^8.1.3",
