@@ -42,7 +42,6 @@
   "dependencies": {
     "@babel/core": "^8.1.5",
     "@babel/generator": "^8.1.5",
-    "@csstools/postcss-light-dark-function": "^3.0.9",
     "@floating-ui/dom": "^1.8.0",
     "@types/busboy": "^1.5.5",
     "archiver": "^8.0.0",
@@ -53,7 +52,6 @@
     "fast-myers-diff": "^3.2.0",
     "linkedom": "^0.18.15",
     "make-synchronized": "^0.8.0",
-    "postcss": "^8.5.34",
     "prettier": "^3.10.2",
     "xxhash-addon": "^2.1.2"
   },

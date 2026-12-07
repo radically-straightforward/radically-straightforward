@@ -1,9 +1,6 @@
 import path from "node:path";
 import fs from "node:fs/promises";
 import css from "@radically-straightforward/css";
-import postcss from "postcss";
-import postcssLightDarkFunction from "@csstools/postcss-light-dark-function";
-import prettier from "prettier";
 
 await fs.writeFile(
   path.join(import.meta.dirname, "index.css"),
