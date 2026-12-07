@@ -67,8 +67,8 @@
     "typescript": "^7.0.2"
   },
   "allowScripts": {
-    "esbuild@0.28.2": true,
-    "xxhash-addon@2.1.0": true
+    "esbuild": true,
+    "xxhash-addon": true
   },
   "prettier": {}
 }
