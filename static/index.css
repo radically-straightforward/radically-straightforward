@@ -1,5 +1,5 @@
 /*
-## Reset
+### Reset
 
 This CSS reset covers more than other CSS resets and normalizers, for example, it resets styles for headings, links, lists, form elements, `<details>`, and so forth. The idea is to give you a clean slate on which to use the design system.
 
@@ -60,9 +60,9 @@ This CSS reset covers more than other CSS resets and normalizers, for example, i
 }
 
 /*
-## Design System
+### Design System
 
-The design system is defined as CSS variables and is largely converted from [Tailwind](https://tailwindcss.com/)’s design system.
+The design system is defined as CSS variables and is based on [Tailwind](https://tailwindcss.com/)’s design system.
 
 **Example**
 
@@ -733,7 +733,7 @@ font-family: var(--font-family--sans-serif);
 }
 
 /*
-## Helpers
+### Helpers
 
 The `[state~="noninteractive"]` state makes **the children** of an element not interactive. The element to which the `[state~="noninteractive"]` state is applied remains interactive so that you can, for example, set a custom `cursor` on it. This is useful, for example, in a drag-and-drop interaction: you set `<body>` as `[state~="noninteractive"]` and set a custom `cursor`.
 */
