@@ -19,3 +19,4 @@
   - `@radically-straightforward/build`
   - `@radically-straightforward/production`
   - `@radically-straightforward/development`
+- The `@radically-straightforward/ffmpeg` was renamed `@leafac/ffmpeg`, because it had little to do with Radically Straightforward itself.
