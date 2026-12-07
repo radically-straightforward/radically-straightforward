@@ -1,7 +1,7 @@
 /*
 ## Reset
 
-This CSS reset covers more than other CSS resets and normalizers, for example, it resets styles for headings, links, lists, form elements, `<details>`, and so forth. The idea is to give you a clean slate on which to use the design system, instead of relying on browser defaults.
+This CSS reset covers more than other CSS resets and normalizers, for example, it resets styles for headings, links, lists, form elements, `<details>`, and so forth. The idea is to give you a clean slate on which to use the design system.
 
 **References**
 
@@ -50,12 +50,10 @@ This CSS reset covers more than other CSS resets and normalizers, for example, i
   resize: none;
   cursor: inherit;
 }
-
-/* Reset default style from `<details>`. */
+/* Reset default style for `<details>`. */
 ::-webkit-details-marker {
   display: none;
 }
-
 /* Ensure that HTML elements with the `hidden` attribute are hidden. */
 [hidden] {
   display: none !important;
