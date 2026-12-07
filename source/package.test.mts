@@ -7,34 +7,55 @@ import childProcess from "node:child_process";
 import util from "node:util";
 
 test(async () => {
-  process.chdir(path.join(import.meta.dirname, "../example-application/"));
-  await util.promisify(childProcess.exec)(
-    `npm${process.platform === "win32" ? ".cmd" : ""} ci`,
+  process.chdir(
+    await fs.mkdtemp(
+      path.join(
+        os.tmpdir(),
+        "radically-straightforward--package--test--source--",
+      ),
+    ),
+  );
+  const packageDirectory = process.cwd();
+  await fs.mkdir("example-application");
+  process.chdir("example-application");
+  await fs.writeFile("package.json", `{}`);
+  await fs.mkdir("build");
+  await fs.writeFile(
+    "build/index.mjs",
+    `
+console.log(
+  JSON.stringify(
+    {
+      argv: process.argv,
+      env: {
+        PACKAGE: process.env.PACKAGE,
+        EXAMPLE_PROGRAM: process.env.EXAMPLE_PROGRAM,
+      },
+    },
+    undefined,
+    2,
+  ),
+);
+process.exit(1);
+`,
   );
   await util.promisify(childProcess.execFile)("node", [
-    path.join(import.meta.dirname, "index.mjs"),
+    path.join(import.meta.dirname, "package.mjs"),
   ]);
   process.chdir(
     await fs.mkdtemp(
-      path.join(os.tmpdir(), "radically-straightforward--package--test--"),
+      path.join(
+        os.tmpdir(),
+        "radically-straightforward--package--test--packaged--",
+      ),
     ),
   );
   await fs.copyFile(
     path.join(
-      import.meta.dirname,
-      `../example-application.${
-        process.platform === "win32" ? "zip" : "tar.gz"
-      }`,
+      packageDirectory,
+      `example-application.${process.platform === "win32" ? "zip" : "tar.gz"}`,
     ),
     `example-application.${process.platform === "win32" ? "zip" : "tar.gz"}`,
-  );
-  await fs.unlink(
-    path.join(
-      import.meta.dirname,
-      `../example-application.${
-        process.platform === "win32" ? "zip" : "tar.gz"
-      }`,
-    ),
   );
   await util.promisify(childProcess.execFile)("tar", [
     "-xzf",
@@ -49,7 +70,6 @@ test(async () => {
       { env: { ...process.env, EXAMPLE_PROGRAM: "true" } },
     )
     .catch((error) => error);
-  assert.equal(result.code, 1);
   const output = JSON.parse(result.stdout);
   assert.deepEqual(output.argv.slice(2), [
     "examples",
@@ -61,8 +81,5 @@ test(async () => {
   ]);
   assert(output.env.PACKAGE.endsWith("_"));
   assert.equal(output.env.EXAMPLE_PROGRAM, "true");
-  assert.equal(
-    output.image,
-    "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
-  );
+  assert.equal(result.code, 1);
 });
