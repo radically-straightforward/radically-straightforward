@@ -34,9 +34,9 @@
     "./static/*": "./static/*.{mjs,css}"
   },
   "scripts": {
-    "postinstall": "node ./source/caddy--scripts.mts postinstall && node ./source/typescript--scripts.mts postinstall",
-    "preuninstall": "node ./source/caddy--scripts.mts preuninstall",
-    "prepare": "tsc && ./build/documentation.mjs && node ./static/javascript.css.mjs",
+    "--postinstall": "node ./source/caddy--scripts.mts postinstall && node ./source/typescript--scripts.mts postinstall",
+    "--preuninstall": "node ./source/caddy--scripts.mts preuninstall",
+    "--prepare": "tsc && ./build/documentation.mjs && node ./static/javascript.css.mjs",
     "test": "npm run prepare && node --test \"./build/**/*.test.mjs\" && prettier --check ./README.md ./CHANGELOG.md ./package.json ./tsconfig.json ./source/ ./static/"
   },
   "dependencies": {
