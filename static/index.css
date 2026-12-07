@@ -62,19 +62,13 @@ This CSS reset covers more than other CSS resets and normalizers, for example, i
 /*
 ### Design System
 
-The design system is defined as CSS variables and is based on [Tailwind](https://tailwindcss.com/)’s design system.
+The design system is defined as CSS variables and is based on [Tailwind’s design system](https://github.com/tailwindlabs/tailwindcss/blob/30cfc528020405fb69c28d3904758c3cb0e4fd96/packages/tailwindcss/theme.css).
 
 **Example**
 
 ```css
 font-family: var(--font-family--sans-serif);
 ```
-
-**References**
-
-- <https://github.com/tailwindlabs/tailwindcss/blob/3971f2a23ec18bfd4fee41ab3766477ba38f6774/stubs/config.full.js>
-- <https://github.com/tailwindlabs/tailwindcss/blob/3971f2a23ec18bfd4fee41ab3766477ba38f6774/src/public/colors.js>
-- <https://tailwindcss.com/docs/aspect-ratio> and onward.
 */
 :root {
   --font-family--sans-serif:
