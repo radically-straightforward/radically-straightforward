@@ -1,7 +1,7 @@
 /*
 ### Reset
 
-This CSS reset covers more than other CSS resets and normalizers, for example, it resets styles for headings, links, lists, form elements, `<details>`, and so forth. The idea is to give you a clean slate on which to use the design system.
+This CSS reset covers more than other CSS resets and normalizers. It resets styles for headings, links, lists, form elements, `<details>`, and so forth. It gives you a clean slate on which to use the Design System.
 
 **References**
 
@@ -62,7 +62,7 @@ This CSS reset covers more than other CSS resets and normalizers, for example, i
 /*
 ### Design System
 
-The design system is defined as CSS variables and is based on [Tailwind’s design system](https://github.com/tailwindlabs/tailwindcss/blob/30cfc528020405fb69c28d3904758c3cb0e4fd96/packages/tailwindcss/theme.css).
+The design system is defined with CSS variables and is based on [Tailwind’s design system](https://github.com/tailwindlabs/tailwindcss/blob/30cfc528020405fb69c28d3904758c3cb0e4fd96/packages/tailwindcss/theme.css).
 
 **Example**
 
