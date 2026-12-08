@@ -467,9 +467,9 @@ font-family: var(--font-family--sans-serif);
   --opacity--100: 100%;
 
   /* Useful for properties including `width`, `height`, `padding`, `margin`, `gap` and so forth. */
-  --size--0: 0px;
-  --size--px: 1px;
-  --size---px: -1px;
+  --size--0rem: 0px;
+  --size--1px: 1px;
+  --size---1px: -1px;
   --size--0-125rem: 0.125rem;
   --size---0-125rem: -0.125rem;
   --size--1: 0.25rem;
@@ -958,7 +958,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   border: var(--border-width--1) solid
     light-dark(var(--color--red--6), var(--color--red--4));
   border-radius: var(--border-radius--1);
-  margin: var(--size--0) auto;
+  margin: var(--size--0rem) auto;
   box-shadow: var(--box-shadow--4);
   position: fixed;
   top: var(--size--8);
@@ -976,9 +976,9 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
     light-dark(var(--color--blue--3), var(--color--blue--3));
   box-shadow: var(--box-shadow--4);
   position: fixed;
-  top: var(--size--0);
-  right: var(--size--0);
-  left: var(--size--0);
+  top: var(--size--0rem);
+  right: var(--size--0rem);
+  left: var(--size--0rem);
   z-index: 3000;
   transition-property: width;
   transition-duration: var(--transition-duration--300);
