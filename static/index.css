@@ -62,17 +62,22 @@ This CSS reset covers more than other CSS resets and normalizers. It resets styl
 /*
 ### Design System
 
-The design system is defined with CSS variables and is based on [Tailwind’s design system](https://github.com/tailwindlabs/tailwindcss/blob/30cfc528020405fb69c28d3904758c3cb0e4fd96/packages/tailwindcss/theme.css).
+The design system is defined with CSS variables.
 
 **Example**
 
 ```css
 font-family: var(--font-family--sans-serif);
 ```
+
+**References**
+
+- <https://github.com/tailwindlabs/tailwindcss/blob/30cfc528020405fb69c28d3904758c3cb0e4fd96/packages/tailwindcss/theme.css>
 */
 :root {
   --font-family--sans-serif:
-    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
     "Segoe UI Symbol", "Noto Color Emoji";
   --font-family--serif:
     ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
