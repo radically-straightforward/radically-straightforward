@@ -89,16 +89,16 @@ font-family: var(--font-family--sans-serif);
   Set `font-size` and `line-height` together, for example:
 
   ```css
-  font-size: var(--font-size--3-5);
-  line-height: var(--font-size--3-5--line-height);
+  font-size: var(--font-size--0-875rem);
+  line-height: var(--font-size--0-875rem--line-height);
   ```
   */
   --font-size--0-625rem: 0.625rem;
   --font-size--0-625rem--line-height: 0.875rem;
   --font-size--0-75rem: 0.75rem;
   --font-size--0-75rem--line-height: 1rem;
-  --font-size--3-5: 0.875rem;
-  --font-size--3-5--line-height: 1.25rem;
+  --font-size--0-875rem: 0.875rem;
+  --font-size--0-875rem--line-height: 1.25rem;
   --font-size--4: 1rem;
   --font-size--4--line-height: 1.5rem;
   --font-size--4-5: 1.125rem;
@@ -806,8 +806,8 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
 /*****************************************/
 
 [type~="popover"] {
-  font-size: var(--font-size--3-5);
-  line-height: var(--font-size--3-5--line-height);
+  font-size: var(--font-size--0-875rem);
+  line-height: var(--font-size--0-875rem--line-height);
   font-weight: 400;
   color: light-dark(var(--color--black), var(--color--white));
   background-color: light-dark(
