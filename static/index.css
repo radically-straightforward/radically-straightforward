@@ -73,6 +73,7 @@ font-family: var(--font-family--sans-serif);
 **References**
 
 - <https://github.com/tailwindlabs/tailwindcss/blob/30cfc528020405fb69c28d3904758c3cb0e4fd96/packages/tailwindcss/theme.css>
+- <https://tailwindcss.com/docs/>
 */
 :root {
   --font-family--sans-serif:
