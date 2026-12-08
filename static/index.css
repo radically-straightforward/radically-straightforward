@@ -558,7 +558,7 @@ font-family: var(--font-family--sans-serif);
   --aspect-ratio--square: 1 / 1;
   --aspect-ratio--video: 16 / 9;
 
-  /* Useful for properties including `outline`, `stroke`, and so forth. */
+  /* Useful for properties including `border-width`, `outline`, `stroke`, and so forth. */
   --border-width--0: 0px;
   --border-width--1: 1px;
   --border-width--2: 2px;
@@ -803,10 +803,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   line-height: var(--font-size--0-875rem--line-height);
   font-weight: var(--font-weight--400);
   color: light-dark(var(--color--black), var(--color--white));
-  background-color: light-dark(
-    var(--color--slate--10),
-    var(--color--slate--0)
-  );
+  background-color: light-dark(var(--color--slate--10), var(--color--slate--0));
   width: max-content;
   max-width: min(calc(100% - var(--size--8)), var(--size--96));
   max-width: min(calc(100cqw - var(--size--8)), var(--size--96));
@@ -842,10 +839,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
       var(--color--orange--10),
       var(--color--orange--0)
     );
-    border-color: light-dark(
-      var(--color--orange--6),
-      var(--color--orange--4)
-    );
+    border-color: light-dark(var(--color--orange--6), var(--color--orange--4));
   }
   &.popover--amber {
     color: light-dark(var(--color--amber--2), var(--color--amber--8));
@@ -853,10 +847,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
       var(--color--amber--10),
       var(--color--amber--0)
     );
-    border-color: light-dark(
-      var(--color--amber--6),
-      var(--color--amber--4)
-    );
+    border-color: light-dark(var(--color--amber--6), var(--color--amber--4));
   }
   &.popover--yellow {
     color: light-dark(var(--color--yellow--2), var(--color--yellow--8));
@@ -864,17 +855,11 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
       var(--color--yellow--10),
       var(--color--yellow--0)
     );
-    border-color: light-dark(
-      var(--color--yellow--6),
-      var(--color--yellow--4)
-    );
+    border-color: light-dark(var(--color--yellow--6), var(--color--yellow--4));
   }
   &.popover--lime {
     color: light-dark(var(--color--lime--2), var(--color--lime--8));
-    background-color: light-dark(
-      var(--color--lime--10),
-      var(--color--lime--0)
-    );
+    background-color: light-dark(var(--color--lime--10), var(--color--lime--0));
     border-color: light-dark(var(--color--lime--6), var(--color--lime--4));
   }
   &.popover--green {
@@ -883,10 +868,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
       var(--color--green--10),
       var(--color--green--0)
     );
-    border-color: light-dark(
-      var(--color--green--6),
-      var(--color--green--4)
-    );
+    border-color: light-dark(var(--color--green--6), var(--color--green--4));
   }
   &.popover--emerald {
     color: light-dark(var(--color--emerald--2), var(--color--emerald--8));
@@ -901,18 +883,12 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   }
   &.popover--teal {
     color: light-dark(var(--color--teal--2), var(--color--teal--8));
-    background-color: light-dark(
-      var(--color--teal--10),
-      var(--color--teal--0)
-    );
+    background-color: light-dark(var(--color--teal--10), var(--color--teal--0));
     border-color: light-dark(var(--color--teal--6), var(--color--teal--4));
   }
   &.popover--cyan {
     color: light-dark(var(--color--cyan--2), var(--color--cyan--8));
-    background-color: light-dark(
-      var(--color--cyan--10),
-      var(--color--cyan--0)
-    );
+    background-color: light-dark(var(--color--cyan--10), var(--color--cyan--0));
     border-color: light-dark(var(--color--cyan--6), var(--color--cyan--4));
   }
   &.popover--sky {
@@ -922,10 +898,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   }
   &.popover--blue {
     color: light-dark(var(--color--blue--2), var(--color--blue--8));
-    background-color: light-dark(
-      var(--color--blue--10),
-      var(--color--blue--0)
-    );
+    background-color: light-dark(var(--color--blue--10), var(--color--blue--0));
     border-color: light-dark(var(--color--blue--6), var(--color--blue--4));
   }
   &.popover--indigo {
@@ -934,10 +907,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
       var(--color--indigo--10),
       var(--color--indigo--0)
     );
-    border-color: light-dark(
-      var(--color--indigo--6),
-      var(--color--indigo--4)
-    );
+    border-color: light-dark(var(--color--indigo--6), var(--color--indigo--4));
   }
   &.popover--violet {
     color: light-dark(var(--color--violet--2), var(--color--violet--8));
@@ -945,10 +915,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
       var(--color--violet--10),
       var(--color--violet--0)
     );
-    border-color: light-dark(
-      var(--color--violet--6),
-      var(--color--violet--4)
-    );
+    border-color: light-dark(var(--color--violet--6), var(--color--violet--4));
   }
   &.popover--purple {
     color: light-dark(var(--color--purple--2), var(--color--purple--8));
@@ -956,10 +923,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
       var(--color--purple--10),
       var(--color--purple--0)
     );
-    border-color: light-dark(
-      var(--color--purple--6),
-      var(--color--purple--4)
-    );
+    border-color: light-dark(var(--color--purple--6), var(--color--purple--4));
   }
   &.popover--fuchsia {
     color: light-dark(var(--color--fuchsia--2), var(--color--fuchsia--8));
@@ -974,18 +938,12 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   }
   &.popover--pink {
     color: light-dark(var(--color--pink--2), var(--color--pink--8));
-    background-color: light-dark(
-      var(--color--pink--10),
-      var(--color--pink--0)
-    );
+    background-color: light-dark(var(--color--pink--10), var(--color--pink--0));
     border-color: light-dark(var(--color--pink--6), var(--color--pink--4));
   }
   &.popover--rose {
     color: light-dark(var(--color--rose--2), var(--color--rose--8));
-    background-color: light-dark(
-      var(--color--rose--10),
-      var(--color--rose--0)
-    );
+    background-color: light-dark(var(--color--rose--10), var(--color--rose--0));
     border-color: light-dark(var(--color--rose--6), var(--color--rose--4));
   }
 }
@@ -1010,10 +968,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
 }
 
 [key~="progress-bar"] {
-  background-color: light-dark(
-    var(--color--blue--5),
-    var(--color--blue--5)
-  );
+  background-color: light-dark(var(--color--blue--5), var(--color--blue--5));
   height: var(--size--1);
   border-bottom: var(--border-width--1) solid
     light-dark(var(--color--blue--3), var(--color--blue--3));
