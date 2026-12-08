@@ -122,19 +122,12 @@ font-family: var(--font-family--sans-serif);
   --font-size--8rem: 8rem;
   --font-size--8rem--line-height: 1;
 
-  --line-height--1: 1;
-  --line-height--1-25: 1.25;
-  --line-height--1-375: 1.375;
-  --line-height--1-5: 1.5;
-  --line-height--1-625: 1.625;
-  --line-height--2: 2;
-
-  --letter-spacing---2: -0.05em;
-  --letter-spacing---1: -0.025em;
-  --letter-spacing--0: 0em;
-  --letter-spacing--1: 0.025em;
-  --letter-spacing--2: 0.05em;
-  --letter-spacing--4: 0.1em;
+  --letter-spacing---0-05em: -0.05em;
+  --letter-spacing---0-025em: -0.025em;
+  --letter-spacing--0em: 0em;
+  --letter-spacing--0-025em: 0.025em;
+  --letter-spacing--0-05em: 0.05em;
+  --letter-spacing--0-1em: 0.1em;
 
   --color--black: #000000;
   --color--white: #ffffff;
@@ -451,27 +444,17 @@ font-family: var(--font-family--sans-serif);
   --color--taupe--900: oklch(21.4% 0.009 43.1);
   --color--taupe--950: oklch(14.7% 0.004 49.3);
 
-  --opacity--0: 0;
-  --opacity--5: 0.05;
-  --opacity--10: 0.1;
-  --opacity--15: 0.15;
-  --opacity--20: 0.2;
-  --opacity--25: 0.25;
-  --opacity--30: 0.3;
-  --opacity--35: 0.35;
-  --opacity--40: 0.4;
-  --opacity--45: 0.45;
-  --opacity--50: 0.5;
-  --opacity--55: 0.55;
-  --opacity--60: 0.6;
-  --opacity--65: 0.65;
-  --opacity--70: 0.7;
-  --opacity--75: 0.75;
-  --opacity--80: 0.8;
-  --opacity--85: 0.85;
-  --opacity--90: 0.9;
-  --opacity--95: 0.95;
-  --opacity--100: 1;
+  --opacity--0: 0%;
+  --opacity--10: 10%;
+  --opacity--20: 20%;
+  --opacity--30: 30%;
+  --opacity--40: 40%;
+  --opacity--50: 50%;
+  --opacity--60: 60%;
+  --opacity--70: 70%;
+  --opacity--80: 80%;
+  --opacity--90: 90%;
+  --opacity--100: 100%;
 
   /* Useful for properties including `width`, `height`, `padding`, `margin`, `gap` and so forth. */
   --size--0: 0px;
