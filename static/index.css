@@ -467,7 +467,7 @@ font-family: var(--font-family--sans-serif);
   --opacity--100: 100%;
 
   /* Useful for properties including `width`, `height`, `padding`, `margin`, `gap` and so forth. */
-  --size--0rem: 0px;
+  --size--0rem: 0rem;
   --size--1px: 1px;
   --size---1px: -1px;
   --size--0-125rem: 0.125rem;
