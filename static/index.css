@@ -559,11 +559,11 @@ font-family: var(--font-family--sans-serif);
   --aspect-ratio--video: 16 / 9;
 
   /* Useful for properties including `border-width`, `outline`, `stroke`, and so forth. */
-  --border-width--0: 0px;
-  --border-width--1: 1px;
-  --border-width--2: 2px;
-  --border-width--4: 4px;
-  --border-width--8: 8px;
+  --border-width--0px: 0px;
+  --border-width--1px: 1px;
+  --border-width--2px: 2px;
+  --border-width--4px: 4px;
+  --border-width--8px: 8px;
 
   --border-radius--0: 0rem;
   --border-radius--0-5: 0.125rem;
@@ -808,7 +808,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   max-width: min(calc(100% - var(--size--2rem)), var(--size--24rem));
   max-width: min(calc(100cqw - var(--size--2rem)), var(--size--24rem));
   padding: var(--size--0-25rem) var(--size--0-5rem);
-  border: var(--border-width--1) solid
+  border: var(--border-width--1px) solid
     light-dark(var(--color--slate--6), var(--color--slate--4));
   border-radius: var(--border-radius--1);
   box-shadow: var(--box-shadow--4);
@@ -955,7 +955,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   max-width: min(calc(100% - var(--size--2rem)), var(--size--24rem));
   max-width: min(calc(100cqw - var(--size--2rem)), var(--size--24rem));
   padding: var(--size--0-25rem) var(--size--0-5rem);
-  border: var(--border-width--1) solid
+  border: var(--border-width--1px) solid
     light-dark(var(--color--red--6), var(--color--red--4));
   border-radius: var(--border-radius--1);
   margin: var(--size--0rem) auto;
@@ -970,9 +970,9 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
 [key~="progress-bar"] {
   background-color: light-dark(var(--color--blue--5), var(--color--blue--5));
   height: var(--size--0-25rem);
-  border-bottom: var(--border-width--1) solid
+  border-bottom: var(--border-width--1px) solid
     light-dark(var(--color--blue--3), var(--color--blue--3));
-  border-right: var(--border-width--1) solid
+  border-right: var(--border-width--1px) solid
     light-dark(var(--color--blue--3), var(--color--blue--3));
   box-shadow: var(--box-shadow--4);
   position: fixed;
