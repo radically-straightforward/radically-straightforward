@@ -490,10 +490,10 @@ font-family: var(--font-family--sans-serif);
   --size---1-25rem: -1.25rem;
   --size--1-5rem: 1.5rem;
   --size---1-5rem: -1.5rem;
-  --size--7: 1.75rem;
-  --size---7: -1.75rem;
-  --size--8: 2rem;
-  --size---8: -2rem;
+  --size--1-75rem: 1.75rem;
+  --size---1-75rem: -1.75rem;
+  --size--2rem: 2rem;
+  --size---2rem: -2rem;
   --size--9: 2.25rem;
   --size---9: -2.25rem;
   --size--10: 2.5rem;
@@ -805,8 +805,8 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   color: light-dark(var(--color--black), var(--color--white));
   background-color: light-dark(var(--color--slate--10), var(--color--slate--0));
   width: max-content;
-  max-width: min(calc(100% - var(--size--8)), var(--size--96));
-  max-width: min(calc(100cqw - var(--size--8)), var(--size--96));
+  max-width: min(calc(100% - var(--size--2rem)), var(--size--96));
+  max-width: min(calc(100cqw - var(--size--2rem)), var(--size--96));
   padding: var(--size--0-25rem) var(--size--0-5rem);
   border: var(--border-width--1) solid
     light-dark(var(--color--slate--6), var(--color--slate--4));
@@ -952,8 +952,8 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   color: light-dark(var(--color--red--2), var(--color--red--8));
   background-color: light-dark(var(--color--red--10), var(--color--red--0));
   width: max-content;
-  max-width: min(calc(100% - var(--size--8)), var(--size--96));
-  max-width: min(calc(100cqw - var(--size--8)), var(--size--96));
+  max-width: min(calc(100% - var(--size--2rem)), var(--size--96));
+  max-width: min(calc(100cqw - var(--size--2rem)), var(--size--96));
   padding: var(--size--0-25rem) var(--size--0-5rem);
   border: var(--border-width--1) solid
     light-dark(var(--color--red--6), var(--color--red--4));
@@ -961,7 +961,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   margin: var(--size--0rem) auto;
   box-shadow: var(--box-shadow--4);
   position: fixed;
-  top: var(--size--8);
+  top: var(--size--2rem);
   left: var(--size--0-5rem);
   right: var(--size--0-5rem);
   z-index: 2000;
