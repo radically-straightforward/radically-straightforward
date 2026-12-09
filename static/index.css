@@ -701,21 +701,21 @@ font-family: var(--font-family--sans-serif);
   --filter--sepia--0: 0%;
   --filter--sepia--100: 100%;
 
-  --filter--hue-rotate--0: 0deg;
-  --filter--hue-rotate--15: 15deg;
-  --filter--hue-rotate--30: 30deg;
-  --filter--hue-rotate--60: 60deg;
-  --filter--hue-rotate--90: 90deg;
-  --filter--hue-rotate--180: 180deg;
+  --filter--hue-rotate--0deg: 0deg;
+  --filter--hue-rotate--15deg: 15deg;
+  --filter--hue-rotate--30deg: 30deg;
+  --filter--hue-rotate--60deg: 60deg;
+  --filter--hue-rotate--90deg: 90deg;
+  --filter--hue-rotate--180deg: 180deg;
 
-  --filter--blur--0: 0px;
-  --filter--blur--4: 4px;
-  --filter--blur--8: 8px;
-  --filter--blur--12: 12px;
-  --filter--blur--16: 16px;
-  --filter--blur--24: 24px;
-  --filter--blur--40: 40px;
-  --filter--blur--64: 64px;
+  --filter--blur--0px: 0px;
+  --filter--blur--4px: 4px;
+  --filter--blur--8px: 8px;
+  --filter--blur--12px: 12px;
+  --filter--blur--16px: 16px;
+  --filter--blur--24px: 24px;
+  --filter--blur--40px: 40px;
+  --filter--blur--64px: 64px;
 
   --transition-property--none: none;
   --transition-property--all: all;
