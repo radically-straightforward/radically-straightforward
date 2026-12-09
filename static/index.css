@@ -608,6 +608,17 @@ font-family: var(--font-family--sans-serif);
   --box-shadow--inset--2: inset 0px 1px 1px 0px rgb(0 0 0 / 0.05);
   --box-shadow--inset--3: inset 0px 2px 4px 0px rgb(0 0 0 / 0.05);
 
+  --z-index--progress-bar: 60;
+  --z-index--system-error: 50;
+  --z-index--flash: 40;
+  --z-index--popover: 30;
+  --z-index--modal: 20;
+  --z-index--modal--backdrop: 15;
+  --z-index--sidebar: 10;
+  --z-index--sidebar--backdrop: 5;
+  --z-index--main: 0;
+  --z-index--background: -10;
+
   --rotate--0deg: 0deg;
   --rotate--1deg: 1deg;
   --rotate---1deg: -1deg;
@@ -963,7 +974,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   }
 }
 
-[key~="global-error"] {
+[key~="system-error"] {
   color: light-dark(var(--color--red--2), var(--color--red--8));
   background-color: light-dark(var(--color--red--10), var(--color--red--0));
   width: max-content;
