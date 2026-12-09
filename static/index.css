@@ -74,6 +74,7 @@ font-family: var(--font-family--sans-serif);
 
 - <https://github.com/tailwindlabs/tailwindcss/blob/30cfc528020405fb69c28d3904758c3cb0e4fd96/packages/tailwindcss/theme.css>
 - <https://tailwindcss.com/docs/>
+- <https://github.com/tailwindlabs/tailwindcss/blob/3971f2a23ec18bfd4fee41ab3766477ba38f6774/stubs/config.full.js>
 */
 :root {
   --font-family--sans-serif:
@@ -607,23 +608,23 @@ font-family: var(--font-family--sans-serif);
   --box-shadow--inset--2: inset 0px 1px 1px 0px rgb(0 0 0 / 0.05);
   --box-shadow--inset--3: inset 0px 2px 4px 0px rgb(0 0 0 / 0.05);
 
-  --rotate--0: 0deg;
-  --rotate--1: 1deg;
-  --rotate---1: -1deg;
-  --rotate--2: 2deg;
-  --rotate---2: -2deg;
-  --rotate--3: 3deg;
-  --rotate---3: -3deg;
-  --rotate--6: 6deg;
-  --rotate---6: -6deg;
-  --rotate--12: 12deg;
-  --rotate---12: -12deg;
-  --rotate--45: 45deg;
-  --rotate---45: -45deg;
-  --rotate--90: 90deg;
-  --rotate---90: -90deg;
-  --rotate--180: 180deg;
-  --rotate---180: -180deg;
+  --rotate--0deg: 0deg;
+  --rotate--1deg: 1deg;
+  --rotate---1deg: -1deg;
+  --rotate--2deg: 2deg;
+  --rotate---2deg: -2deg;
+  --rotate--3deg: 3deg;
+  --rotate---3deg: -3deg;
+  --rotate--6deg: 6deg;
+  --rotate---6deg: -6deg;
+  --rotate--12deg: 12deg;
+  --rotate---12deg: -12deg;
+  --rotate--45deg: 45deg;
+  --rotate---45deg: -45deg;
+  --rotate--90deg: 90deg;
+  --rotate---90deg: -90deg;
+  --rotate--180deg: 180deg;
+  --rotate---180deg: -180deg;
 
   --scale--0: 0;
   --scale--50: 0.5;
