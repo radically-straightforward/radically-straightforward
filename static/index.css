@@ -637,17 +637,17 @@ font-family: var(--font-family--sans-serif);
   --scale--1-25: 1.25;
   --scale--1-50: 1.5;
 
-  --transform--skew--0: 0deg;
-  --transform--skew--1: 1deg;
-  --transform--skew---1: -1deg;
-  --transform--skew--2: 2deg;
-  --transform--skew---2: -2deg;
-  --transform--skew--3: 3deg;
-  --transform--skew---3: -3deg;
-  --transform--skew--6: 6deg;
-  --transform--skew---6: -6deg;
-  --transform--skew--12: 12deg;
-  --transform--skew---12: -12deg;
+  --transform--skew--0deg: 0deg;
+  --transform--skew--1deg: 1deg;
+  --transform--skew---1deg: -1deg;
+  --transform--skew--2deg: 2deg;
+  --transform--skew---2deg: -2deg;
+  --transform--skew--3deg: 3deg;
+  --transform--skew---3deg: -3deg;
+  --transform--skew--6deg: 6deg;
+  --transform--skew---6deg: -6deg;
+  --transform--skew--12deg: 12deg;
+  --transform--skew---12deg: -12deg;
 
   --filter--drop-shadow--0: drop-shadow(0 0 #0000);
   --filter--drop-shadow--1: drop-shadow(0 1px 1px rgb(0 0 0 / 0.05));
