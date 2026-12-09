@@ -140,8 +140,8 @@ font-family: var(--font-family--sans-serif);
   --letter-spacing--0-05em: 0.05em;
   --letter-spacing--0-1em: 0.1em;
 
-  --color--black: #000000;
-  --color--white: #ffffff;
+  --color--black: oklch(0% 0 0);
+  --color--white: oklch(100% 0 0);
 
   --color--red--0: oklch(25.8% 0.092 26.042);
   --color--red--1: oklch(39.6% 0.141 25.723);
