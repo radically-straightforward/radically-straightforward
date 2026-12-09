@@ -649,17 +649,13 @@ font-family: var(--font-family--sans-serif);
   --transform--skew--12deg: 12deg;
   --transform--skew---12deg: -12deg;
 
-  --filter--drop-shadow--0: drop-shadow(0 0 #0000);
-  --filter--drop-shadow--1: drop-shadow(0 1px 1px rgb(0 0 0 / 0.05));
-  --filter--drop-shadow--2: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1))
-    drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));
-  --filter--drop-shadow--4: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07))
-    drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
-  --filter--drop-shadow--10: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04))
-    drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
-  --filter--drop-shadow--20: drop-shadow(0 20px 13px rgb(0 0 0 / 0.03))
-    drop-shadow(0 8px 5px rgb(0 0 0 / 0.08));
-  --filter--drop-shadow--25: drop-shadow(0 25px 25px rgb(0 0 0 / 0.15));
+  --filter--drop-shadow--0: 0px 0px 0px rgb(0 0 0 / 0);
+  --filter--drop-shadow--1: 0px 1px 1px rgb(0 0 0 / 0.05);
+  --filter--drop-shadow--2: 0px 1px 2px rgb(0 0 0 / 0.15);
+  --filter--drop-shadow--3: 0px 3px 3px rgb(0 0 0 / 0.12);
+  --filter--drop-shadow--4: 0px 4px 4px rgb(0 0 0 / 0.15);
+  --filter--drop-shadow--5: 0px 9px 7px rgb(0 0 0 / 0.1);
+  --filter--drop-shadow--6: 0px 25px 25px rgb(0 0 0 / 0.15);
 
   --filter--brightness--0: 0;
   --filter--brightness--50: 0.5;
