@@ -611,9 +611,9 @@ font-family: var(--font-family--sans-serif);
   --z-index--progress-bar: 50;
   --z-index--system-error: 40;
   --z-index--flash: 30;
-  --z-index--popover: 20;
-  --z-index--overlay: 10;
-  --z-index--overlay--backdrop: 5;
+  --z-index--overlay: 20;
+  --z-index--overlay--backdrop: 15;
+  --z-index--popover: 10;
   --z-index--main: 0;
   --z-index--background: -10;
 
