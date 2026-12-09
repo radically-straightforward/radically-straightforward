@@ -837,9 +837,9 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   border-radius: var(--border-radius--0-25rem);
   box-shadow: var(--box-shadow--3);
   position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1000;
+  top: var(--size--0rem);
+  left: var(--size--0rem);
+  z-index: var(--z-index--popover);
   transition-property: var(--transition-property--opacity);
   transition-duration: var(--transition-duration--150);
   transition-timing-function: var(--transition-timing-function--ease-in-out);
@@ -988,7 +988,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   top: var(--size--2rem);
   left: var(--size--0-5rem);
   right: var(--size--0-5rem);
-  z-index: 2000;
+  z-index: var(--z-index--system-error);
 }
 
 [key~="progress-bar"] {
@@ -1003,7 +1003,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   top: var(--size--0rem);
   right: var(--size--0rem);
   left: var(--size--0rem);
-  z-index: 3000;
+  z-index: var(--z-index--progress-bar);
   transition-property: width;
   transition-duration: var(--transition-duration--300);
   transition-timing-function: var(--transition-timing-function--ease-in-out);
