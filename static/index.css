@@ -17,7 +17,6 @@ This CSS reset covers more than other CSS resets and normalizers. It resets styl
 - <https://chriscoyier.net/2023/10/03/being-picky-about-a-css-reset-for-fun-pleasure/>
 - <https://piccalil.li/blog/a-more-modern-css-reset/>
 */
-
 *,
 ::before,
 ::after {
@@ -807,7 +806,6 @@ font-family: var(--font-family--sans-serif);
 
 The `[key~="radically-straightforward--progress-bar"]` component is added by Radically Straightforward’s Live Navigation to indicate that a page is being loaded.
 */
-
 [key~="radically-straightforward--progress-bar"] {
   background-color: light-dark(var(--color--blue--5), var(--color--blue--5));
   height: var(--size--0-25rem);
@@ -993,6 +991,9 @@ html`
   z-index: var(--z-index--flash);
 }
 
+/*
+The `[type~="popover"]` component is the `target` of the `popover()` function.
+*/
 [type~="popover"] {
   font-size: var(--font-size--0-875rem);
   line-height: var(--font-size--0-875rem--line-height);
