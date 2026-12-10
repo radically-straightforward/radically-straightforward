@@ -828,6 +828,30 @@ The `[key~="radically-straightforward--progress-bar"]` component is added by Rad
 
 /*
 The `[key~="radically-straightforward--flash"]` component is added by Radically Straightforward to show a message to the user, for example, “Failed to connect. Please check your internet connection and try reloading the page.”
+
+The `[key~="flash"]` component may be added by the application, to be used in conjunction with Radically Straightforward server’s `response.setFlash()` and `request.getFlash()`, for example:
+
+```typescript
+html`
+  $${(() => {
+    const flash = request.getFlash?.();
+    return typeof flash === "string"
+      ? html`
+          <div
+            key="flash"
+            javascript="${javascript`
+              this.morph = false;
+              await utilities.sleep(5 * 1000);
+              this.remove();
+            `}"
+          >
+            $${flash}
+          </div>
+        `
+      : html``;
+  })()}
+`;
+```
 */
 [key~="radically-straightforward--flash"] > *,
 [key~="flash"] > * {
