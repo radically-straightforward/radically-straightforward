@@ -828,6 +828,43 @@ The `[state~="noninteractive"]` state makes **the children** of an element not i
 
 /*****************************************/
 
+[key~="progress-bar"] {
+  background-color: light-dark(var(--color--blue--5), var(--color--blue--5));
+  height: var(--size--0-25rem);
+  border-bottom: var(--border-width--1px) solid
+    light-dark(var(--color--blue--3), var(--color--blue--3));
+  border-right: var(--border-width--1px) solid
+    light-dark(var(--color--blue--3), var(--color--blue--3));
+  box-shadow: var(--box-shadow--3);
+  position: fixed;
+  top: var(--size--0rem);
+  right: var(--size--0rem);
+  left: var(--size--0rem);
+  z-index: var(--z-index--progress-bar);
+  transition-property: width;
+  transition-duration: var(--transition-duration--300ms);
+  transition-timing-function: var(--transition-timing-function--ease-in-out);
+}
+
+[key~="system-error"] {
+  color: light-dark(var(--color--red--2), var(--color--red--8));
+  background-color: light-dark(var(--color--red--10), var(--color--red--0));
+  width: max-content;
+  max-width: min(calc(100% - var(--size--2rem)), var(--size--24rem));
+  max-width: min(calc(100cqw - var(--size--2rem)), var(--size--24rem));
+  padding: var(--size--0-25rem) var(--size--0-5rem);
+  border: var(--border-width--1px) solid
+    light-dark(var(--color--red--6), var(--color--red--4));
+  border-radius: var(--border-radius--0-25rem);
+  margin: var(--size--0rem) auto;
+  box-shadow: var(--box-shadow--3);
+  position: fixed;
+  top: var(--size--2rem);
+  left: var(--size--0-5rem);
+  right: var(--size--0-5rem);
+  z-index: var(--z-index--system-error);
+}
+
 [type~="popover"] {
   font-size: var(--font-size--0-875rem);
   line-height: var(--font-size--0-875rem--line-height);
@@ -979,41 +1016,4 @@ The `[state~="noninteractive"]` state makes **the children** of an element not i
     background-color: light-dark(var(--color--rose--10), var(--color--rose--0));
     border-color: light-dark(var(--color--rose--6), var(--color--rose--4));
   }
-}
-
-[key~="system-error"] {
-  color: light-dark(var(--color--red--2), var(--color--red--8));
-  background-color: light-dark(var(--color--red--10), var(--color--red--0));
-  width: max-content;
-  max-width: min(calc(100% - var(--size--2rem)), var(--size--24rem));
-  max-width: min(calc(100cqw - var(--size--2rem)), var(--size--24rem));
-  padding: var(--size--0-25rem) var(--size--0-5rem);
-  border: var(--border-width--1px) solid
-    light-dark(var(--color--red--6), var(--color--red--4));
-  border-radius: var(--border-radius--0-25rem);
-  margin: var(--size--0rem) auto;
-  box-shadow: var(--box-shadow--3);
-  position: fixed;
-  top: var(--size--2rem);
-  left: var(--size--0-5rem);
-  right: var(--size--0-5rem);
-  z-index: var(--z-index--system-error);
-}
-
-[key~="progress-bar"] {
-  background-color: light-dark(var(--color--blue--5), var(--color--blue--5));
-  height: var(--size--0-25rem);
-  border-bottom: var(--border-width--1px) solid
-    light-dark(var(--color--blue--3), var(--color--blue--3));
-  border-right: var(--border-width--1px) solid
-    light-dark(var(--color--blue--3), var(--color--blue--3));
-  box-shadow: var(--box-shadow--3);
-  position: fixed;
-  top: var(--size--0rem);
-  right: var(--size--0rem);
-  left: var(--size--0rem);
-  z-index: var(--z-index--progress-bar);
-  transition-property: width;
-  transition-duration: var(--transition-duration--300ms);
-  transition-timing-function: var(--transition-timing-function--ease-in-out);
 }
