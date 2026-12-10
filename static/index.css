@@ -826,7 +826,9 @@ The `[state~="noninteractive"]` state makes **the children** of an element not i
   touch-action: none;
 }
 
-/*****************************************/
+/*
+The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation to indicate that a page is being loaded.
+*/
 
 [key~="progress-bar"] {
   background-color: light-dark(var(--color--blue--5), var(--color--blue--5));

@@ -125,7 +125,12 @@ async function liveNavigate(request, { stateAlreadyPushed = false } = {}) {
     .querySelector("body")
     .insertAdjacentElement(
       "afterbegin",
-      stringToElement(html`<div key="progress-bar" style="width: 0%;"></div>`),
+      stringToElement(
+        html`<div
+          key="live-navigation--progress-bar"
+          style="width: 0%;"
+        ></div>`,
+      ),
     );
   setInterval(
     progressBar,
