@@ -1023,12 +1023,6 @@ html`
     opacity: var(--opacity--0);
   }
 
-  &.popover--error {
-    color: light-dark(var(--color--red--2), var(--color--red--8));
-    background-color: light-dark(var(--color--red--10), var(--color--red--0));
-    border-color: light-dark(var(--color--red--6), var(--color--red--4));
-  }
-
   &.popover--red {
     color: light-dark(var(--color--red--2), var(--color--red--8));
     background-color: light-dark(var(--color--red--10), var(--color--red--0));

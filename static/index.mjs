@@ -638,7 +638,7 @@ export function reset(element, { includeSubforms = false } = {}) {
 /**
  * Validate `element` (usually a `<div type="form">`) and its `children()`.
  *
- * Validation errors are reported with `popover()`s with the `.popover--error` class, which you may style.
+ * Validation errors are reported with `popover()`s.
  *
  * You may set the `disabled` attribute on a parent element to disable an entire subtree.
  *
@@ -715,7 +715,7 @@ export function validate(element, { includeSubforms = false } = {}) {
       popover({
         element: popoverTriggerElement,
         target: html`
-          <div type="popover" class="popover--error">${error.message}</div>
+          <div type="popover" class="popover--red">${error.message}</div>
         `,
         trigger: "showOnce",
       });
