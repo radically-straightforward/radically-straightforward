@@ -160,17 +160,19 @@ async function liveNavigate(request, { stateAlreadyPushed = false } = {}) {
       window.history.pushState(null, "", requestURL.href);
     liveNavigate.previousLocation = { ...window.location };
     progressBar.remove();
-    document.querySelector('[key~="radically-straightforward--flash"]')?.remove();
     document
-      .querySelector("body")
-      .insertAdjacentHTML(
-        "afterbegin",
-        html`
-          <div key="radically-straightforward--flash">
+      .querySelector('[key~="radically-straightforward--flash"]')
+      ?.remove();
+    document.querySelector("body").insertAdjacentHTML(
+      "afterbegin",
+      html`
+        <div key="radically-straightforward--flash">
+          <div class="flash--red">
             Something went wrong. Please try reloading the page.
           </div>
-        `,
-      );
+        </div>
+      `,
+    );
     throw error;
   }
   if (typeof response.headers.get("Location") === "string") {
@@ -284,18 +286,22 @@ export async function liveConnection(
         if (response.status !== 200) throw response;
       } catch (error) {
         if (error.name === "AbortError") return;
-        document.querySelector('[key~="radically-straightforward--flash"]')?.remove();
+        document
+          .querySelector('[key~="radically-straightforward--flash"]')
+          ?.remove();
         failedToConnectGlobalError = document
           .querySelector("body")
           .insertAdjacentElement(
             "afterbegin",
             stringToElement(html`
               <div key="radically-straightforward--flash">
-                ${
-                  reloadOnReconnect
-                    ? "Reloading…"
-                    : "Failed to connect. Please check your internet connection and try reloading the page."
-                }
+                <div class="flash--red">
+                  ${
+                    reloadOnReconnect
+                      ? "Reloading…"
+                      : "Failed to connect. Please check your internet connection and try reloading the page."
+                  }
+                </div>
               </div>
             `),
           );
@@ -359,17 +365,19 @@ function documentMount(content) {
     documentVersion !== contentVersion
   ) {
     documentState = "navigatingAway";
-    document.querySelector('[key~="radically-straightforward--flash"]')?.remove();
     document
-      .querySelector("body")
-      .insertAdjacentHTML(
-        "afterbegin",
-        html`
-          <div key="radically-straightforward--flash">
+      .querySelector('[key~="radically-straightforward--flash"]')
+      ?.remove();
+    document.querySelector("body").insertAdjacentHTML(
+      "afterbegin",
+      html`
+        <div key="radically-straightforward--flash">
+          <div class="flash--red">
             There has been an update. Please reload the page.
           </div>
-        `,
-      );
+        </div>
+      `,
+    );
     return;
   }
   morph(document.querySelector("html"), content);
