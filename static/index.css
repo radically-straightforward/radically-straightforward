@@ -1,6 +1,8 @@
 /*
 ### Reset
+*/
 
+/*
 This CSS reset covers more than other CSS resets and normalizers. It resets styles for headings, links, lists, form elements, `<details>`, and so forth. It gives you a clean slate on which to use the Design System.
 
 **References**
@@ -60,7 +62,9 @@ This CSS reset covers more than other CSS resets and normalizers. It resets styl
 
 /*
 ### Design System
+*/
 
+/*
 The design system is defined with CSS variables.
 
 **Example**
@@ -803,7 +807,9 @@ font-family: var(--font-family--sans-serif);
 
 /*
 ### Components
+*/
 
+/*
 The `[key~="radically-straightforward--progress-bar"]` component is added by Radically Straightforward’s Live Navigation to indicate that a page is being loaded.
 */
 [key~="radically-straightforward--progress-bar"] {
@@ -1146,7 +1152,9 @@ The `[type~="popover"]` component is the `target` of the `popover()` function.
 
 /*
 ### Helpers
+*/
 
+/*
 The `.scroll` class creates a scrolling container. It must not be used inside a `[type~="popover"]`—in that case use only `overflow: auto;`.
 */
 .scroll {
