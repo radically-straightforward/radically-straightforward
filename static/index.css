@@ -805,7 +805,7 @@ font-family: var(--font-family--sans-serif);
 /*
 ### Components
 
-The `[key~="radically-straightforward--progress-bar"]` element is added by Live Navigation to indicate that a page is being loaded.
+The `[key~="radically-straightforward--progress-bar"]` element is added by Radically Straightforward’s Live Navigation to indicate that a page is being loaded.
 */
 
 [key~="radically-straightforward--progress-bar"] {
@@ -826,8 +826,8 @@ The `[key~="radically-straightforward--progress-bar"]` element is added by Live 
   transition-timing-function: var(--transition-timing-function--ease-in-out);
 }
 
-[key~="flash"] > *,
-[key~="radically-straightforward--flash"] > * {
+[key~="radically-straightforward--flash"] > *,
+[key~="flash"] > * {
   width: max-content;
   max-width: min(calc(100% - var(--size--2rem)), var(--size--24rem));
   padding: var(--size--0-25rem) var(--size--0-5rem);
@@ -839,7 +839,6 @@ The `[key~="radically-straightforward--progress-bar"]` element is added by Live 
   top: var(--size--2rem);
   left: var(--size--0-5rem);
   right: var(--size--0-5rem);
-  z-index: var(--z-index--flash);
 
   &.flash--red {
     color: light-dark(var(--color--red--2), var(--color--red--8));
@@ -960,9 +959,11 @@ The `[key~="radically-straightforward--progress-bar"]` element is added by Live 
     border-color: light-dark(var(--color--rose--6), var(--color--rose--4));
   }
 }
-
-[key~="radically-straightforward--flash"] {
+[key~="radically-straightforward--flash"] > * {
   z-index: var(--z-index--radically-straightforward--flash);
+}
+[key~="flash"] > * {
+  z-index: var(--z-index--flash);
 }
 
 [type~="popover"] {
