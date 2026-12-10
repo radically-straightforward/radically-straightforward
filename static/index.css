@@ -770,40 +770,33 @@ font-family: var(--font-family--sans-serif);
   --animation--ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
   --animation--pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animation--bounce: bounce 1s infinite;
-}
-@keyframes spin {
-  from {
-    rotate: 0deg;
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
   }
-  to {
-    rotate: 360deg;
+  @keyframes ping {
+    75%,
+    100% {
+      scale: 2;
+      opacity: 0;
+    }
   }
-}
-@keyframes ping {
-  75%,
-  100% {
-    scale: 2;
-    opacity: 0;
+  @keyframes pulse {
+    50% {
+      opacity: 0.5;
+    }
   }
-}
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-@keyframes bounce {
-  0%,
-  100% {
-    translate: 0 -25%;
-    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
-  }
-  50% {
-    translate: 0;
-    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  @keyframes bounce {
+    0%,
+    100% {
+      translate: 0 -25%;
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+      translate: 0;
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
   }
 }
 
