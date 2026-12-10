@@ -833,13 +833,16 @@ The `[state~="noninteractive"]` state makes **the children** of an element not i
   line-height: var(--font-size--0-875rem--line-height);
   font-weight: var(--font-weight--400);
   color: light-dark(var(--color--black), var(--color--white));
-  background-color: light-dark(var(--color--slate--10), var(--color--slate--0));
+  background-color: light-dark(
+    var(--color--neutral--10),
+    var(--color--neutral--0)
+  );
   width: max-content;
   max-width: min(calc(100% - var(--size--2rem)), var(--size--24rem));
   max-width: min(calc(100cqw - var(--size--2rem)), var(--size--24rem));
   padding: var(--size--0-25rem) var(--size--0-5rem);
   border: var(--border-width--1px) solid
-    light-dark(var(--color--slate--6), var(--color--slate--4));
+    light-dark(var(--color--neutral--6), var(--color--neutral--4));
   border-radius: var(--border-radius--0-25rem);
   box-shadow: var(--box-shadow--3);
   position: absolute;
