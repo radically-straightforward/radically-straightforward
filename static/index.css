@@ -740,24 +740,24 @@ font-family: var(--font-family--sans-serif);
   --transition-property--box-shadow: box-shadow;
   --transition-property--transform: transform, translate, rotate, scale;
 
-  --transition-duration--0: 0ms;
-  --transition-duration--75: 75ms;
-  --transition-duration--100: 100ms;
-  --transition-duration--150: 150ms;
-  --transition-duration--200: 200ms;
-  --transition-duration--300: 300ms;
-  --transition-duration--500: 500ms;
-  --transition-duration--700: 700ms;
-  --transition-duration--1000: 1000ms;
+  --transition-duration--0ms: 0ms;
+  --transition-duration--75ms: 75ms;
+  --transition-duration--100ms: 100ms;
+  --transition-duration--150ms: 150ms;
+  --transition-duration--200ms: 200ms;
+  --transition-duration--300ms: 300ms;
+  --transition-duration--500ms: 500ms;
+  --transition-duration--700ms: 700ms;
+  --transition-duration--1000ms: 1000ms;
   @media (prefers-reduced-motion) {
-    --transition-duration--75: 1ms;
-    --transition-duration--100: 1ms;
-    --transition-duration--150: 1ms;
-    --transition-duration--200: 1ms;
-    --transition-duration--300: 1ms;
-    --transition-duration--500: 1ms;
-    --transition-duration--700: 1ms;
-    --transition-duration--1000: 1ms;
+    --transition-duration--75ms: 1ms;
+    --transition-duration--100ms: 1ms;
+    --transition-duration--150ms: 1ms;
+    --transition-duration--200ms: 1ms;
+    --transition-duration--300ms: 1ms;
+    --transition-duration--500ms: 1ms;
+    --transition-duration--700ms: 1ms;
+    --transition-duration--1000ms: 1ms;
   }
 
   --transition-timing-function--ease-linear: linear;
@@ -852,7 +852,7 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   left: var(--size--0rem);
   z-index: var(--z-index--popover);
   transition-property: var(--transition-property--opacity);
-  transition-duration: var(--transition-duration--150);
+  transition-duration: var(--transition-duration--150ms);
   transition-timing-function: var(--transition-timing-function--ease-in-out);
   &:not([state~="open"]) {
     visibility: hidden;
@@ -1016,6 +1016,6 @@ The `.scroll` class creates a scrolling container. Must not be used inside a `[t
   left: var(--size--0rem);
   z-index: var(--z-index--progress-bar);
   transition-property: width;
-  transition-duration: var(--transition-duration--300);
+  transition-duration: var(--transition-duration--300ms);
   transition-timing-function: var(--transition-timing-function--ease-in-out);
 }
