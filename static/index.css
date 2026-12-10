@@ -700,10 +700,15 @@ font-family: var(--font-family--sans-serif);
 
   --filter--hue-rotate--0deg: 0deg;
   --filter--hue-rotate--15deg: 15deg;
+  --filter--hue-rotate---15deg: -15deg;
   --filter--hue-rotate--30deg: 30deg;
+  --filter--hue-rotate---30deg: -30deg;
   --filter--hue-rotate--60deg: 60deg;
+  --filter--hue-rotate---60deg: -60deg;
   --filter--hue-rotate--90deg: 90deg;
+  --filter--hue-rotate---90deg: -90deg;
   --filter--hue-rotate--180deg: 180deg;
+  --filter--hue-rotate---180deg: -180deg;
 
   --filter--invert--0: 0%;
   --filter--invert--100: 100%;
