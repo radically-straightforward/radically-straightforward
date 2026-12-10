@@ -805,7 +805,7 @@ font-family: var(--font-family--sans-serif);
 /*
 ### Components
 
-The `[key~="radically-straightforward--progress-bar"]` element is added by Radically Straightforward’s Live Navigation to indicate that a page is being loaded.
+The `[key~="radically-straightforward--progress-bar"]` component is added by Radically Straightforward’s Live Navigation to indicate that a page is being loaded.
 */
 
 [key~="radically-straightforward--progress-bar"] {
@@ -826,6 +826,9 @@ The `[key~="radically-straightforward--progress-bar"]` element is added by Radic
   transition-timing-function: var(--transition-timing-function--ease-in-out);
 }
 
+/*
+The `[key~="radically-straightforward--flash"]` component is added by Radically Straightforward to show a message to the user, for example, “Failed to connect. Please check your internet connection and try reloading the page.”
+*/
 [key~="radically-straightforward--flash"] > *,
 [key~="flash"] > * {
   width: max-content;
