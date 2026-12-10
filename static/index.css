@@ -609,7 +609,7 @@ font-family: var(--font-family--sans-serif);
   --box-shadow--inset--3: inset 0px 2px 4px 0px rgb(0 0 0 / 0.05);
 
   --z-index--live-navigation--progress-bar: 50;
-  --z-index--system-error: 40;
+  --z-index--flash--system: 40;
   --z-index--flash: 30;
   --z-index--overlay: 20;
   --z-index--overlay--backdrop: 15;
@@ -826,7 +826,8 @@ The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation
   transition-timing-function: var(--transition-timing-function--ease-in-out);
 }
 
-[key~="flash"] > * {
+[key~="flash"] > *,
+[key~="flash--system"] > * {
   width: max-content;
   max-width: min(calc(100% - var(--size--2rem)), var(--size--24rem));
   padding: var(--size--0-25rem) var(--size--0-5rem);
@@ -960,22 +961,8 @@ The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation
   }
 }
 
-[key~="system-error"] {
-  color: light-dark(var(--color--red--2), var(--color--red--8));
-  background-color: light-dark(var(--color--red--10), var(--color--red--0));
-  width: max-content;
-  max-width: min(calc(100% - var(--size--2rem)), var(--size--24rem));
-  padding: var(--size--0-25rem) var(--size--0-5rem);
-  border: var(--border-width--1px) solid
-    light-dark(var(--color--red--6), var(--color--red--4));
-  border-radius: var(--border-radius--0-25rem);
-  margin: var(--size--0rem) auto;
-  box-shadow: var(--box-shadow--3);
-  position: fixed;
-  top: var(--size--2rem);
-  left: var(--size--0-5rem);
-  right: var(--size--0-5rem);
-  z-index: var(--z-index--system-error);
+[key~="flash--system"] {
+  z-index: var(--z-index--flash--system);
 }
 
 [type~="popover"] {
