@@ -646,6 +646,12 @@ font-family: var(--font-family--sans-serif);
   --scale--125: 125%;
   --scale--150: 150%;
 
+  --transform--perspective--100px: 100px;
+  --transform--perspective--300px: 300px;
+  --transform--perspective--500px: 500px;
+  --transform--perspective--800px: 800px;
+  --transform--perspective--1200px: 1200px;
+
   --transform--skew--0deg: 0deg;
   --transform--skew--1deg: 1deg;
   --transform--skew---1deg: -1deg;
