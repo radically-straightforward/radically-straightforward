@@ -826,6 +826,140 @@ The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation
   transition-timing-function: var(--transition-timing-function--ease-in-out);
 }
 
+[key~="flash"] > * {
+  width: max-content;
+  max-width: min(calc(100% - var(--size--2rem)), var(--size--24rem));
+  padding: var(--size--0-25rem) var(--size--0-5rem);
+  border: var(--border-width--1px) solid;
+  border-radius: var(--border-radius--0-25rem);
+  margin: var(--size--0rem) auto;
+  box-shadow: var(--box-shadow--3);
+  position: fixed;
+  top: var(--size--2rem);
+  left: var(--size--0-5rem);
+  right: var(--size--0-5rem);
+  z-index: var(--z-index--flash);
+
+  &.flash--red {
+    color: light-dark(var(--color--red--2), var(--color--red--8));
+    background-color: light-dark(var(--color--red--10), var(--color--red--0));
+    border-color: light-dark(var(--color--red--6), var(--color--red--4));
+  }
+  &.flash--orange {
+    color: light-dark(var(--color--orange--2), var(--color--orange--8));
+    background-color: light-dark(
+      var(--color--orange--10),
+      var(--color--orange--0)
+    );
+    border-color: light-dark(var(--color--orange--6), var(--color--orange--4));
+  }
+  &.flash--amber {
+    color: light-dark(var(--color--amber--2), var(--color--amber--8));
+    background-color: light-dark(
+      var(--color--amber--10),
+      var(--color--amber--0)
+    );
+    border-color: light-dark(var(--color--amber--6), var(--color--amber--4));
+  }
+  &.flash--yellow {
+    color: light-dark(var(--color--yellow--2), var(--color--yellow--8));
+    background-color: light-dark(
+      var(--color--yellow--10),
+      var(--color--yellow--0)
+    );
+    border-color: light-dark(var(--color--yellow--6), var(--color--yellow--4));
+  }
+  &.flash--lime {
+    color: light-dark(var(--color--lime--2), var(--color--lime--8));
+    background-color: light-dark(var(--color--lime--10), var(--color--lime--0));
+    border-color: light-dark(var(--color--lime--6), var(--color--lime--4));
+  }
+  &.flash--green {
+    color: light-dark(var(--color--green--2), var(--color--green--8));
+    background-color: light-dark(
+      var(--color--green--10),
+      var(--color--green--0)
+    );
+    border-color: light-dark(var(--color--green--6), var(--color--green--4));
+  }
+  &.flash--emerald {
+    color: light-dark(var(--color--emerald--2), var(--color--emerald--8));
+    background-color: light-dark(
+      var(--color--emerald--10),
+      var(--color--emerald--0)
+    );
+    border-color: light-dark(
+      var(--color--emerald--6),
+      var(--color--emerald--4)
+    );
+  }
+  &.flash--teal {
+    color: light-dark(var(--color--teal--2), var(--color--teal--8));
+    background-color: light-dark(var(--color--teal--10), var(--color--teal--0));
+    border-color: light-dark(var(--color--teal--6), var(--color--teal--4));
+  }
+  &.flash--cyan {
+    color: light-dark(var(--color--cyan--2), var(--color--cyan--8));
+    background-color: light-dark(var(--color--cyan--10), var(--color--cyan--0));
+    border-color: light-dark(var(--color--cyan--6), var(--color--cyan--4));
+  }
+  &.flash--sky {
+    color: light-dark(var(--color--sky--2), var(--color--sky--8));
+    background-color: light-dark(var(--color--sky--10), var(--color--sky--0));
+    border-color: light-dark(var(--color--sky--6), var(--color--sky--4));
+  }
+  &.flash--blue {
+    color: light-dark(var(--color--blue--2), var(--color--blue--8));
+    background-color: light-dark(var(--color--blue--10), var(--color--blue--0));
+    border-color: light-dark(var(--color--blue--6), var(--color--blue--4));
+  }
+  &.flash--indigo {
+    color: light-dark(var(--color--indigo--2), var(--color--indigo--8));
+    background-color: light-dark(
+      var(--color--indigo--10),
+      var(--color--indigo--0)
+    );
+    border-color: light-dark(var(--color--indigo--6), var(--color--indigo--4));
+  }
+  &.flash--violet {
+    color: light-dark(var(--color--violet--2), var(--color--violet--8));
+    background-color: light-dark(
+      var(--color--violet--10),
+      var(--color--violet--0)
+    );
+    border-color: light-dark(var(--color--violet--6), var(--color--violet--4));
+  }
+  &.flash--purple {
+    color: light-dark(var(--color--purple--2), var(--color--purple--8));
+    background-color: light-dark(
+      var(--color--purple--10),
+      var(--color--purple--0)
+    );
+    border-color: light-dark(var(--color--purple--6), var(--color--purple--4));
+  }
+  &.flash--fuchsia {
+    color: light-dark(var(--color--fuchsia--2), var(--color--fuchsia--8));
+    background-color: light-dark(
+      var(--color--fuchsia--10),
+      var(--color--fuchsia--0)
+    );
+    border-color: light-dark(
+      var(--color--fuchsia--6),
+      var(--color--fuchsia--4)
+    );
+  }
+  &.flash--pink {
+    color: light-dark(var(--color--pink--2), var(--color--pink--8));
+    background-color: light-dark(var(--color--pink--10), var(--color--pink--0));
+    border-color: light-dark(var(--color--pink--6), var(--color--pink--4));
+  }
+  &.flash--rose {
+    color: light-dark(var(--color--rose--2), var(--color--rose--8));
+    background-color: light-dark(var(--color--rose--10), var(--color--rose--0));
+    border-color: light-dark(var(--color--rose--6), var(--color--rose--4));
+  }
+}
+
 [key~="system-error"] {
   color: light-dark(var(--color--red--2), var(--color--red--8));
   background-color: light-dark(var(--color--red--10), var(--color--red--0));
@@ -868,15 +1002,18 @@ The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation
   transition-property: var(--transition-property--opacity);
   transition-duration: var(--transition-duration--150ms);
   transition-timing-function: var(--transition-timing-function--ease-in-out);
+
   &:not([state~="open"]) {
     visibility: hidden;
     opacity: var(--opacity--0);
   }
+
   &.popover--error {
     color: light-dark(var(--color--red--2), var(--color--red--8));
     background-color: light-dark(var(--color--red--10), var(--color--red--0));
     border-color: light-dark(var(--color--red--6), var(--color--red--4));
   }
+
   &.popover--red {
     color: light-dark(var(--color--red--2), var(--color--red--8));
     background-color: light-dark(var(--color--red--10), var(--color--red--0));
