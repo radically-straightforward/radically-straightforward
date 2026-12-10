@@ -731,14 +731,16 @@ font-family: var(--font-family--sans-serif);
   --transition-property--none: none;
   --transition-property--all: all;
   --transition-property--base:
-    color, background-color, border-color, text-decoration-color, fill, stroke,
-    opacity, box-shadow, transform, translate, rotate, scale, filter,
-    backdrop-filter;
+    color, background-color, border-color, outline-color, text-decoration-color,
+    fill, stroke, opacity, box-shadow, transform, translate, scale, rotate,
+    filter, -webkit-backdrop-filter, backdrop-filter, display,
+    content-visibility, overlay, pointer-events;
   --transition-property--colors:
-    color, background-color, border-color, text-decoration-color, fill, stroke;
+    color, background-color, border-color, outline-color, text-decoration-color,
+    fill, stroke;
   --transition-property--opacity: opacity, visibility;
   --transition-property--box-shadow: box-shadow;
-  --transition-property--transform: transform, translate, rotate, scale;
+  --transition-property--transform: transform, translate, scale, rotate;
 
   --transition-duration--0ms: 0ms;
   --transition-duration--75ms: 75ms;
