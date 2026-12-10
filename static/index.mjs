@@ -127,7 +127,7 @@ async function liveNavigate(request, { stateAlreadyPushed = false } = {}) {
       "afterbegin",
       stringToElement(
         html`<div
-          key="live-navigation--progress-bar"
+          key="radically-straightforward--progress-bar"
           style="width: 0%;"
         ></div>`,
       ),
@@ -160,13 +160,13 @@ async function liveNavigate(request, { stateAlreadyPushed = false } = {}) {
       window.history.pushState(null, "", requestURL.href);
     liveNavigate.previousLocation = { ...window.location };
     progressBar.remove();
-    document.querySelector('[key~="flash--radically-straightforward"]')?.remove();
+    document.querySelector('[key~="radically-straightforward--flash"]')?.remove();
     document
       .querySelector("body")
       .insertAdjacentHTML(
         "afterbegin",
         html`
-          <div key="flash--radically-straightforward">
+          <div key="radically-straightforward--flash">
             Something went wrong. Please try reloading the page.
           </div>
         `,
@@ -216,9 +216,9 @@ liveNavigate.previousLocation = { ...window.location };
 /**
  * Open a [Live Connection](https://github.com/radically-straightforward/radically-straightforward/tree/main/server#live-connection) to the server.
  *
- * If a connection can’t be established, then an error message is shown in an element with `key="flash--radically-straightforward"` which you may style.
+ * If a connection can’t be established, then an error message is shown in an element with `key="radically-straightforward--flash"` which you may style.
  *
- * If the `content` of the meta tag `<meta name="version" content="___" />` has changed, a Live Connection update doesn’t happen. Instead, an error message is shown in an element with `key="flash--radically-straightforward"` which you may style.
+ * If the `content` of the meta tag `<meta name="version" content="___" />` has changed, a Live Connection update doesn’t happen. Instead, an error message is shown in an element with `key="radically-straightforward--flash"` which you may style.
  *
  * This function is only meant to be called if:
  *
@@ -284,13 +284,13 @@ export async function liveConnection(
         if (response.status !== 200) throw response;
       } catch (error) {
         if (error.name === "AbortError") return;
-        document.querySelector('[key~="flash--radically-straightforward"]')?.remove();
+        document.querySelector('[key~="radically-straightforward--flash"]')?.remove();
         failedToConnectGlobalError = document
           .querySelector("body")
           .insertAdjacentElement(
             "afterbegin",
             stringToElement(html`
-              <div key="flash--radically-straightforward">
+              <div key="radically-straightforward--flash">
                 ${
                   reloadOnReconnect
                     ? "Reloading…"
@@ -343,7 +343,7 @@ liveConnection.interval = undefined;
 /*
  * Similar to `mount()`, but suited for morphing the entire `document`, for example, `documentMount()` dispatches the `DOMContentLoaded` event.
  *
- * If the `document` and the `content` have `<meta name="version" content="___" />` with different `content`s, then `documentMount()` displays an error message in an element with `key="flash--radically-straightforward"` which you may style.
+ * If the `document` and the `content` have `<meta name="version" content="___" />` with different `content`s, then `documentMount()` displays an error message in an element with `key="radically-straightforward--flash"` which you may style.
  */
 function documentMount(content) {
   if (typeof content === "string") content = documentStringToElement(content);
@@ -359,13 +359,13 @@ function documentMount(content) {
     documentVersion !== contentVersion
   ) {
     documentState = "navigatingAway";
-    document.querySelector('[key~="flash--radically-straightforward"]')?.remove();
+    document.querySelector('[key~="radically-straightforward--flash"]')?.remove();
     document
       .querySelector("body")
       .insertAdjacentHTML(
         "afterbegin",
         html`
-          <div key="flash--radically-straightforward">
+          <div key="radically-straightforward--flash">
             There has been an update. Please reload the page.
           </div>
         `,

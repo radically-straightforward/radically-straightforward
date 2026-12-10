@@ -608,8 +608,8 @@ font-family: var(--font-family--sans-serif);
   --box-shadow--inset--2: inset 0px 1px 1px 0px rgb(0 0 0 / 0.05);
   --box-shadow--inset--3: inset 0px 2px 4px 0px rgb(0 0 0 / 0.05);
 
-  --z-index--live-navigation--progress-bar: 50;
-  --z-index--flash--radically-straightforward: 40;
+  --z-index--radically-straightforward--progress-bar: 50;
+  --z-index--radically-straightforward--flash: 40;
   --z-index--flash: 30;
   --z-index--overlay: 20;
   --z-index--overlay--backdrop: 15;
@@ -805,10 +805,10 @@ font-family: var(--font-family--sans-serif);
 /*
 ### Components
 
-The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation to indicate that a page is being loaded.
+The `[key~="radically-straightforward--progress-bar"]` element is added by Live Navigation to indicate that a page is being loaded.
 */
 
-[key~="live-navigation--progress-bar"] {
+[key~="radically-straightforward--progress-bar"] {
   background-color: light-dark(var(--color--blue--5), var(--color--blue--5));
   height: var(--size--0-25rem);
   border-bottom: var(--border-width--1px) solid
@@ -820,14 +820,14 @@ The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation
   top: var(--size--0rem);
   right: var(--size--0rem);
   left: var(--size--0rem);
-  z-index: var(--z-index--live-navigation--progress-bar);
+  z-index: var(--z-index--radically-straightforward--progress-bar);
   transition-property: width;
   transition-duration: var(--transition-duration--300ms);
   transition-timing-function: var(--transition-timing-function--ease-in-out);
 }
 
 [key~="flash"] > *,
-[key~="flash--radically-straightforward"] > * {
+[key~="radically-straightforward--flash"] > * {
   width: max-content;
   max-width: min(calc(100% - var(--size--2rem)), var(--size--24rem));
   padding: var(--size--0-25rem) var(--size--0-5rem);
@@ -961,8 +961,8 @@ The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation
   }
 }
 
-[key~="flash--radically-straightforward"] {
-  z-index: var(--z-index--flash--radically-straightforward);
+[key~="radically-straightforward--flash"] {
+  z-index: var(--z-index--radically-straightforward--flash);
 }
 
 [type~="popover"] {
