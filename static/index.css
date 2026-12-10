@@ -803,30 +803,8 @@ font-family: var(--font-family--sans-serif);
 }
 
 /*
-### Helpers
+### Components
 
-The `.scroll` class creates a scrolling container. It must not be used inside a `[type~="popover"]`—in that case use only `overflow: auto;`.
-*/
-
-.scroll {
-  overflow: auto;
-  /* Make nested `[type~="popover"]`s’s positions be computed with respect to the scrolling container */
-  position: relative;
-  /* Make nested `[type~="popover"]`s’s `max-width`s be computed with respect to the scrolling container */
-  container-type: inline-size;
-}
-
-/*
-The `[state~="noninteractive"]` state makes **the children** of an element not interactive. The element to which the `[state~="noninteractive"]` state is applied remains interactive so that you can, for example, set a custom `cursor` on it. This is useful, for example, in a drag-and-drop interaction: you set `<body>` as `[state~="noninteractive"]` and set a custom `cursor`.
-*/
-
-[state~="noninteractive"] * {
-  user-select: none;
-  pointer-events: none;
-  touch-action: none;
-}
-
-/*
 The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation to indicate that a page is being loaded.
 */
 
@@ -1017,4 +995,28 @@ The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation
     background-color: light-dark(var(--color--rose--10), var(--color--rose--0));
     border-color: light-dark(var(--color--rose--6), var(--color--rose--4));
   }
+}
+
+/*
+### Helpers
+
+The `.scroll` class creates a scrolling container. It must not be used inside a `[type~="popover"]`—in that case use only `overflow: auto;`.
+*/
+
+.scroll {
+  overflow: auto;
+  /* Make nested `[type~="popover"]`s’s positions be computed with respect to the scrolling container */
+  position: relative;
+  /* Make nested `[type~="popover"]`s’s `max-width`s be computed with respect to the scrolling container */
+  container-type: inline-size;
+}
+
+/*
+The `[state~="noninteractive"]` state makes **the children** of an element not interactive. The element to which the `[state~="noninteractive"]` state is applied remains interactive so that you can, for example, set a custom `cursor` on it. This is useful, for example, in a drag-and-drop interaction: you set `<body>` as `[state~="noninteractive"]` and set a custom `cursor`.
+*/
+
+[state~="noninteractive"] * {
+  user-select: none;
+  pointer-events: none;
+  touch-action: none;
 }
