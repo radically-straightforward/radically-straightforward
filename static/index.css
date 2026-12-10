@@ -609,7 +609,7 @@ font-family: var(--font-family--sans-serif);
   --box-shadow--inset--3: inset 0px 2px 4px 0px rgb(0 0 0 / 0.05);
 
   --z-index--live-navigation--progress-bar: 50;
-  --z-index--flash--system: 40;
+  --z-index--flash--radically-straightforward: 40;
   --z-index--flash: 30;
   --z-index--overlay: 20;
   --z-index--overlay--backdrop: 15;
@@ -827,7 +827,7 @@ The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation
 }
 
 [key~="flash"] > *,
-[key~="flash--system"] > * {
+[key~="flash--radically-straightforward"] > * {
   width: max-content;
   max-width: min(calc(100% - var(--size--2rem)), var(--size--24rem));
   padding: var(--size--0-25rem) var(--size--0-5rem);
@@ -961,8 +961,8 @@ The `[key~="live-navigation--progress-bar"]` element is added by Live Navigation
   }
 }
 
-[key~="flash--system"] {
-  z-index: var(--z-index--flash--system);
+[key~="flash--radically-straightforward"] {
+  z-index: var(--z-index--flash--radically-straightforward);
 }
 
 [type~="popover"] {

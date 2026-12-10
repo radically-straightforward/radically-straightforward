@@ -1410,7 +1410,7 @@ Forms in pages using Live Navigation must not use `<form>`. Instead, they must u
 
 > **Note:** `<button>`s must have an explicit `type="submit"`.
 
-If the pages include the `<meta name="version" content="___" />` meta tag and the versions differ, then Live Navigation is disabled and the user is alerted to reload the page through an element with `key="flash--system"` which you may style.
+If the pages include the `<meta name="version" content="___" />` meta tag and the versions differ, then Live Navigation is disabled and the user is alerted to reload the page through an element with `key="flash--radically-straightforward"` which you may style.
 
 When loading a new page, a progress bar is displayed on an element with `key="progress-bar"` that is the last child of `<body>`. This element may be styled via CSS.
 
@@ -1453,9 +1453,9 @@ export async function liveConnection(
 
 Open a [Live Connection](https://github.com/radically-straightforward/radically-straightforward/tree/main/server#live-connection) to the server.
 
-If a connection can’t be established, then an error message is shown in an element with `key="flash--system"` which you may style.
+If a connection can’t be established, then an error message is shown in an element with `key="flash--radically-straightforward"` which you may style.
 
-If the `content` of the meta tag `<meta name="version" content="___" />` has changed, a Live Connection update doesn’t happen. Instead, an error message is shown in an element with `key="flash--system"` which you may style.
+If the `content` of the meta tag `<meta name="version" content="___" />` has changed, a Live Connection update doesn’t happen. Instead, an error message is shown in an element with `key="flash--radically-straightforward"` which you may style.
 
 This function is only meant to be called if:
 
